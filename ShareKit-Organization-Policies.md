@@ -1,0 +1,2 @@
+### Accepting Pull Requests
+Before being accepted, a pull request should get reviewed and +1'd by at least 3 organization members. If new code is integrated without getting 3 +1 votes, the changes may be backed out at the discretion of a sole member.
