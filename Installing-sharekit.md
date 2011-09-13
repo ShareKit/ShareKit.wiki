@@ -36,7 +36,7 @@ Step 3: Filling in API Keys
 
 Most of the web services that ShareKit integrates require you to use an API key when connecting. An API key is a unique identifer that tells the service what app is making the request.
 
-You have to sign up for each api key, but they are all free and sign-ups are quick.
+You have to sign up for each api key, but they are all free and sign-ups are quick. Here are [[some links|3rd Party API Links]] that might help you get through the process even quicker.
 
 Locate and open the file _SHKConfig.h_, just inside the ShareKit group in your project's file list.
 
