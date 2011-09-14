@@ -7,17 +7,15 @@ Step 2: Add ShareKit to your project
 
 **Copy files from example project**
 
-![copy files screenshot](http://getsharekit.com/i/install/drag.png)
-
 Open both the example project (that you downloaded in step 1 above) and your app's project in XCode.
 
 Drag the ShareKit Group from the example project into your project's Groups & Files.
 
+[[http://getsharekit.com/i/install/drag.png |frame|alt=Copying files form ShareKit.xcodeproj to your project]]
+
 Make sure the _"Copy items into destination group's folder (if needed)"_ checkbox is _checked_.
 
 **Add Frameworks**
-
-![copy files screenshot](http://getsharekit.com/i/install/frameworks.png)
 
 Expand the 'Frameworks' group in your project's file list. Make sure you have the following frameworks:
 
@@ -27,9 +25,15 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 
 If you are missing any frameworks, right click the 'Frameworks' group and select Add -> Existing Frameworks. Select the framework you are missing and add it to your project.
 
+[[http://getsharekit.com/i/install/frameworks.png |frame|alt=Adding frameworks in Xcode 3]]
+
 **Base SDK and Deployment Targets**
 
 If you aren't already, you'll want to make sure your base SDK is set to Latest iOS. You can still support older versions (back to 3.*) by setting your deployment target.
+
+**Trim Cruft**
+
+Not everyone is interested in integrating with _all_ of the services supported by ShareKit. To avoid bloating your app with unused code, browse in the Xcode navigation area to ShareKit/Sharers/Services/, select the folders you won't be needing, and simply delete them. (Edit->Delete, or right-click/control-click->Delete) ShareKit should still compile just fine, and the missing services will automatically disappear from the in-app list of sharing options.
 
 Step 3: Filling in API Keys
 ---------------------------
