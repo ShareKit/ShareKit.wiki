@@ -117,3 +117,31 @@ Most ShareKit services support offline sharing. This means when a user shares so
 You just need to tell ShareKit when to retry these offline items. A good time to do this is when the app is opened. Simply add this line when you want ShareKit to try resending the items:
 
     [SHK flushOfflineQueue];
+
+Step 6: Implement Single Sign On (SSO) for Facebook
+---------------------------------------------------
+
+For [SSO](http://developers.facebook.com/docs/guides/mobile/ios_sso/) to work you must implement some methods in your app's AppDelegate.m file. First add headers
+
+    #import "SHKConfiguration.h"
+    #import "SHKFacebook.h"
+
+and then add these methods
+
+    - (BOOL)handleOpenURL:(NSURL*)url
+    {
+      NSString* scheme = [url scheme];
+      if ([scheme hasPrefix:[NSString stringWithFormat:@"fb%@", SHKCONFIG(facebookAppId))
+      return [SHKFacebook handleOpenURL:url];
+      return YES;
+    }
+
+    - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation 
+    {
+      return [self handleOpenURL:url];
+    }
+
+    - (BOOL)application:(UIApplication *)application handleOpenURL:(NSURL *)url 
+    {
+      return [self handleOpenURL:url];  
+    }
