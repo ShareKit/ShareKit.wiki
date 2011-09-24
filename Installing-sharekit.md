@@ -37,18 +37,10 @@ Not everyone is interested in integrating with _all_ of the services supported b
 
 [[http://github.com/ShareKit/ShareKit-Wiki-Graphics/raw/master/how-to-remove-sharers.PNG |frame|alt=Delete services you won't be using]]
 
-Step 3: Filling in API Keys
----------------------------
+Step 3: Configuration
+---------------------
 
-Most of the web services that ShareKit integrates require you to use an API key when connecting. An API key is a unique identifer that tells the service what app is making the request.
-
-You have to sign up for each api key, but they are all free and sign-ups are quick. Here are [[some links|3rd Party API Links]] that might help you get through the process even quicker.
-
-Locate and open the file _SHKConfig.h_, just inside the ShareKit group in your project's file list.
-
-At the top you'll find a list of services that require api keys. Each service has a link next to it. Follow the link for each service to get an api key. Fill in the api key for each corresponding service within SHKConfig.h.
-
-Note: Follow the comments within the SHKConfig file, they provide additional steps and possible customizations for each service.
+See the [[Configuration]] page.
 
 Step 4: Calling ShareKit
 ------------------------
