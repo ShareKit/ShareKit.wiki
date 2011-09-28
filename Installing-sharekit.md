@@ -123,7 +123,8 @@ and then add these methods
     - (BOOL)handleOpenURL:(NSURL*)url
     {
       NSString* scheme = [url scheme];
-      if ([scheme hasPrefix:[NSString stringWithFormat:@"fb%@", SHKCONFIG(facebookAppId)]])
+      NSString* prefix = [NSString stringWithFormat:@"fb%@", SHKCONFIG(facebookAppId)];
+      if ([scheme hasPrefix:prefix])
       return [SHKFacebook handleOpenURL:url];
       return YES;
     }
