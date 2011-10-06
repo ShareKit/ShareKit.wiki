@@ -138,3 +138,12 @@ and then add these methods
     {
       return [self handleOpenURL:url];  
     }
+
+Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the key "URL types" (don't forget to replace [AppId] by your actual app id):
+
+
+	+ URL types
+		+ Item 0   —   Dictionary
+			+ URL identifier   —    String ""
+			+ URL Schemes   —    Array
+				+ Item 0   —   fb[AppId]
