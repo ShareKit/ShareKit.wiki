@@ -22,6 +22,7 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * SystemConfiguration.framework
 * Security.framework
 * MessageUI.framework
+* CFNetwork.framework
 
 If you are missing any frameworks, right click the 'Frameworks' group and select Add -> Existing Frameworks. Select the framework you are missing and add it to your project.
 
