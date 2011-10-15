@@ -1,3 +1,7 @@
+Step 0: Prerequisites
+---------------------
+You'll need at least XCode 3.2.
+
 Step 1: Download
 ----------------
 Download and unpack the [latest stable release](https://github.com/clozach/ShareKit/archives/master). _Download includes ShareKit and an example project._
