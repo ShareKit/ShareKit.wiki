@@ -4,7 +4,7 @@ You'll need at least XCode 3.2.
 
 Step 1: Download
 ----------------
-Download and unpack the [latest stable release](https://github.com/clozach/ShareKit/archives/master). _Download includes ShareKit and an example project._
+Download and unpack the [latest stable release](https://github.com/ShareKit/ShareKit/downloads). _Download includes ShareKit and an example project._
 
 Step 2: Add ShareKit to your project
 ------------------------------------
