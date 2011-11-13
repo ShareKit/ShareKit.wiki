@@ -2,9 +2,17 @@ Step 0: Prerequisites
 ---------------------
 You'll need at least XCode 3.2.
 
-Step 1: Download
+Step 1: Get ShareKit files (add as submodule)
 ----------------
-Download and unpack the [latest stable release](https://github.com/ShareKit/ShareKit/downloads). _Download includes ShareKit and an example project._
+
+From the root of your project directory run this two commands
+
+    git submodule add -b development git://github.com/ShareKit/ShareKit.git Submodules/ShareKit
+    git commit -m 'ShareKit added as submodule'
+
+This creates new submodule, downloads the files (currently development branch) to Submodules/ShareKit directory within your project and creates new commit with updated git repo settings.
+
+_Download includes ShareKit and an example project._
 
 Step 2: Add ShareKit to your project
 ------------------------------------
