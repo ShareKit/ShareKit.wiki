@@ -5,7 +5,7 @@ You'll need at least XCode 3.2.
 Step 1: Get ShareKit files (add as submodule)
 ----------------
 
-From the root of your project directory run these commands
+In terminal navigate to the root of your project directory and run these commands (assuming your project is a git repo)
 
     git submodule add -b development git://github.com/ShareKit/ShareKit.git Submodules/ShareKit
     git commit -m 'ShareKit added as submodule'
