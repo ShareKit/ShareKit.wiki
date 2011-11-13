@@ -17,3 +17,7 @@ A: YES. You can use SHKCustomActionSheet, and override
     }
 
 if you do this, it is recommended that you first copy SHKCustomActionSheet.m file outside of ShareKit submodule folder, and replace the file in the project instead of original ShareKit version. Then edit the "outside" file. This way it will not interfere with ShareKit submodule updates. 
+
+**Q: I see ShareKit is translated to many languages. I have noticed, that in my app ShareKit speaks only languages my app speaks too.**
+
+You must set CFBundleAllowMixedLocalizations (or "Localized resources can be mixed” in XCode) to YES
