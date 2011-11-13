@@ -17,9 +17,13 @@ _Download includes ShareKit and an example project._
 Step 2: Add ShareKit to your project
 ------------------------------------
 
-**Add ShareKit files**
+**Copy files from example project**
 
-Open new ShareKit folder in Finder. Drag **Classes/ShareKit** folder somewhere to your project navigator, preferably to the Submodules/ShareKit group. If you do not have Submodules group yet, it is fine to have one, so that you know that all submodules files are there.
+Open both the example project (that you downloaded in step 1 above) and your app's project in XCode.
+
+Drag the ShareKit Group from the example project into your project's Groups & Files.
+
+[[http://getsharekit.com/i/install/drag.png |frame|alt=Copying files form ShareKit.xcodeproj to your project]]
 
 Make sure the _"Copy items into destination group's folder (if needed)"_ checkbox is _checked_.
 
