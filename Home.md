@@ -14,7 +14,7 @@ So who is ShareKit now? _You_ are! We can't do it without your contribution of [
 ## _Where_ is ShareKit?
 It _used_ to be [here](https://github.com/ideashower/ShareKit) (and in over 200 forked repositories) and, if you don't mind going off the beaten path, you're welcome to try any of those forks. But we think ShareKit is here at https://github.com/ShareKit/ShareKit.
 
-More specifically, **we recommend downloading the [latest commit on the master branch](https://github.com/ShareKit/ShareKit/archives/master) for now.** Plans are in the works to get a separate release branch going soon.
+More specifically, **we recommend to use [[latest commit on the development branch| Installing ShareKit]] for now.** 
 
 With the caveat that the source code referenced there is woefully out-of-date, a lot of the info on Nate Weiner's http://getsharekit.com is still very useful. By the way, we'd love your help in consolidating the ShareKit documentation; if you see something super useful on getsharekit.com, please feel free to replicate the info here on the Official ShareKit Wiki™!
 
