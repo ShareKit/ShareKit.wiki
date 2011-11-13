@@ -21,6 +21,9 @@ With the caveat that the source code referenced there is woefully out-of-date, a
 ## _How_ is ShareKit (installed)?
 In just a few easy steps, lovingly documented [[here|Installing ShareKit]].
 
+## Do you have _further_ _questions?_
+Check our [FAQ](https://github.com/ShareKit/ShareKit/wiki/FAQ) section. 
+
 ----
 
 ShareKit includes pre-complied work from Jon Crosby ([OAuthConsumer](http://code.google.com/p/oauthconsumer/)), Facebook ([FBConnect](http://facebook.com/)), and Buzz Andersen ([SFHFKeychainUtils](http://github.com/ldandersen/scifihifi-iphone/tree/master/security)).
