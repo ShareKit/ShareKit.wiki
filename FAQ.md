@@ -20,4 +20,4 @@ if you do this, it is recommended that you first copy SHKCustomActionSheet.m fil
 
 **Q: I see ShareKit is translated to many languages. I have noticed, that in my app ShareKit speaks only languages my app speaks too.**
 
-You must set CFBundleAllowMixedLocalizations (or "Localized resources can be mixed” in XCode) to YES
+You must set CFBundleAllowMixedLocalizations (or "Localized resources can be mixed” in XCode) to YES to allow frameworks to use extra languages.
