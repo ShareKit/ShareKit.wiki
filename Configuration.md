@@ -15,7 +15,7 @@ ShareKit is intended to be incorporated as a submodule, and we moved configurati
 
 ### DefaultSHKConfigurator subclass configuration
 
-To avoid the issue of modifying the ShareKit source code when configuring, you should create `DefaultSHKConfigurator` subclass. This class provides empty (or default) implementations for all of the configuration methods. Override the methods for which you have a custom configuration value.
+To avoid the issue of modifying the ShareKit source code when configuring, you should create `DefaultSHKConfigurator` subclass, and save it outside of ShareKit folder. This class provides empty (or default) implementations for all of the configuration methods. Override the methods for which you have a custom configuration value.
 
 Once your custom configurator has been written, ShareKit needs to be made aware of its existence. This should be done as early as possible in your application's lifecycle, preferably in the `applicationDidFinishLaunching:` method of your `UIApplicationDelegate`. The necessary line of code is (assuming your configuration delegate is called `MySHKConfigurator`):
 
