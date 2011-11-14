@@ -23,7 +23,7 @@ Once your custom configurator has been written, ShareKit needs to be made aware 
     [SHKConfiguration sharedInstanceWithConfigurator:configurator];
     [configurator release];
     
-### Preprocessor Configuration
+### Preprocessor Configuration (deprecated)
 
 The original method of configuring ShareKit was to modify the provided `SHKConfig.h` header file. It contains preprocessor definitions for each configuration parameter. This method is still supported, but isn't recommended because it requires modifying the ShareKit source code, which is inconvenient when ShareKit is included as a git submodule in your project.
 
