@@ -21,3 +21,25 @@ if you do this, it is recommended that you first copy SHKCustomActionSheet.m fil
 **Q: I see ShareKit is translated to many languages. I have noticed, that in my app ShareKit speaks only languages my app speaks too.**
 
 You must set CFBundleAllowMixedLocalizations (or "Localized resources can be mixed” in XCode) to YES to allow frameworks to use extra languages.
+
+**Q: Is there any way to find username logged in each service?**
+
+Yes. There are two ways services interact with ShareKit - some store credentials in user's keychain, some do not. If they do not, ShareKit has to fetch and store available user info (e.g. username) after successful login in NSUserDefaults. 
+
+Facebook:
+
+    NSDictionary *facebookUserInfo = [[NSUserDefaults standardUserDefaults] objectForKey:@"kSHKFacebookUserInfo"];
+    NSString *fbUserName = [facebookUserInfo objectForKey:@"name"];
+
+Twitter (pre iOS 5. In iOS 5 you have to ask account framework for available twitter users):
+
+    NSDictionary *twitterUserInfo = [[NSUserDefaults standardUserDefaults] objectForKey:@"kSHKTwitterUserInfo"];
+    NSString *twUserName = [twitterUserInfo objectForKey:@"screen_name"];
+
+other sharers (sharer ID is a name of the sharer's class, e.g. SHKTumblr):
+
+    [SHK getAuthValueForKey:@"username" forSharer:sharerId];
+
+or some sharers (Tumblr, Google reader) use email as username:
+
+    [SHK getAuthValueForKey:@"email" forSharer:sharerId];
