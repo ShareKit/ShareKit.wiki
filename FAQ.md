@@ -43,3 +43,7 @@ other sharers (sharer ID is a name of the sharer's class, e.g. SHKTumblr):
 or some sharers (Tumblr, Google reader) use email as username:
 
     [SHK getAuthValueForKey:@"email" forSharer:sharerId];
+
+Q: How can I enable thorough debug console output for ShareKit?
+
+Uncomment line 33 in DefaultSHKConfigurator.h
