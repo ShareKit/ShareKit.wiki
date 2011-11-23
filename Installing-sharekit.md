@@ -33,6 +33,8 @@ Drag the ShareKit Group from the example project into your project's Groups & Fi
 
 Make sure the _"Copy items into destination group's folder (if needed)"_ checkbox is _checked_.
 
+XCode 4 note: adding the files is different in Xcode 4 - you have to drag ShareKit.xcodeproj to your project, then drag ShareKit group as stated above, and then remove ShareKit.xcodeproj from your project.
+
 **Add Frameworks**
 
 Expand the 'Frameworks' group in your project's file list. Make sure you have the following frameworks:
@@ -41,6 +43,7 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * Security.framework
 * MessageUI.framework
 * CFNetwork.framework
+* Twitter.framework (it is new in iOS 5, so if you deploy to older versions of iOS, mark it optional)
 
 If you are missing any frameworks, right click the 'Frameworks' group and select Add -> Existing Frameworks. Select the framework you are missing and add it to your project.
 
