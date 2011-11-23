@@ -31,7 +31,7 @@ Drag the ShareKit Group from the example project into your project's Groups & Fi
 
 [[http://getsharekit.com/i/install/drag.png |frame|alt=Copying files form ShareKit.xcodeproj to your project]]
 
-Make sure the _"Copy items into destination group's folder (if needed)"_ checkbox is _checked_.
+Make sure the _"Copy items into destination group's folder (if needed)"_ checkbox is _UNchecked_.
 
 XCode 4 note: adding the files is different in Xcode 4 - you have to drag ShareKit.xcodeproj to your project, then drag ShareKit group as stated above, and then remove ShareKit.xcodeproj from your project.
 
