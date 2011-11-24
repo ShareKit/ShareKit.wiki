@@ -9,7 +9,7 @@ and download newest version of ShareKit:
     git checkout development
     git pull
 
-It can happen, that also ShareKit is using newer version of its submodules, or some new are added. Make sure you update them(*):
+It can happen, that also ShareKit is using newer version of its submodules, or some new are added. Make sure you download them too(*):
 
     git submodule init    
     git submodule update
