@@ -1,3 +1,24 @@
+**Q: I have added ShareKit to my project as submodule. How can I update it?**
+
+A: It is done in terminal. Go to ShareKit directory, and enter some git commands: 
+
+    cd Submodules/ShareKit
+    git checkout development
+    git pull
+
+It can happen, that also ShareKit is using newer version of its submodules. Make sure you update them(*):
+
+    git submodule update
+
+Now you should tell your project, that ShareKit has been updated. Your project git repo treats submodules as a reference to particular commit - now git updates the reference to actual ShareKit's commit:
+
+    cd ..
+    cd ..
+    git add Submodules/ShareKit
+    git commit -m 'ShareKit updated to the newest version'
+
+(*) if you look at some of the submodules repo on github (say facebook-ios-sdk), you may notice, that there is newer commit, than that you got with submodule update. This is because submodule update does checkout submodule to the commit specified in ShareKit, which may not be the latest in original submodule's repo.
+
 **Q: Is it possible to make the shared item text or title slightly different for each sharer service?**
 
 A: YES. You can use SHKCustomActionSheet, and override
