@@ -24,7 +24,7 @@ Your project git repo treats submodules as a reference to particular commit - no
     git add Submodules/ShareKit
     git commit -m 'ShareKit updated to the newest version'
 
-(*) if you look at some of the submodules repo on github (say facebook-ios-sdk), you may notice, that there is newer commit, than that you got with submodule update. This is because submodule update does checkout submodule to the commit specified in ShareKit, which may not be the latest in original submodule's repo.
+(*) if you look at some of the submodules original repo on github (say facebook-ios-sdk), you may notice, that there is newer commit, than that you got with submodule update. This is because submodule update does checkout submodule to the commit specified in ShareKit, which may not be the latest in original submodule's repo.
 
 **Q: Is it possible to make the shared item text or title slightly different for each sharer service?**
 
