@@ -4,7 +4,7 @@ A: It is done in terminal. Assuming you are in your project' root directory, go 
 
     cd Submodules/ShareKit
 
-and enter some git commands:
+and download newest version of ShareKit:
 
     git checkout development
     git pull
