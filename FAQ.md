@@ -6,8 +6,9 @@ A: It is done in terminal. Go to ShareKit directory, and enter some git commands
     git checkout development
     git pull
 
-It can happen, that also ShareKit is using newer version of its submodules. Make sure you update them(*):
+It can happen, that also ShareKit is using newer version of its submodules, or some new are added. Make sure you update them(*):
 
+    git submodule init    
     git submodule update
 
 Now you should tell your project, that ShareKit has been updated. Your project git repo treats submodules as a reference to particular commit - now git updates the reference to actual ShareKit's commit:
