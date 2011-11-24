@@ -20,6 +20,8 @@ Now navigate to the newly created ShareKit dir and download all submodules files
 
 _Download includes ShareKit, its submodules and an example project._
 
+Thanks to the fact, that you added ShareKit as submodule, it is easy to keep it updated to the newest version. For information on how to update, see [FAQ](https://github.com/ShareKit/ShareKit/wiki/FAQ).
+
 Step 2: Add ShareKit to your project
 ------------------------------------
 
