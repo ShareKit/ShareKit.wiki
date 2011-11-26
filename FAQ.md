@@ -16,8 +16,7 @@ It can happen, that also ShareKit is using newer version of its submodules, or s
 
 Now you should tell your project, that ShareKit has been updated. Go to back your project root:
 
-    cd ..
-    cd ..
+    cd ../..
 
 Your project git repo treats submodules as a reference to particular commit - now git updates the reference to actual ShareKit's commit:
 
