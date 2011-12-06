@@ -19,9 +19,8 @@ To avoid the issue of modifying the ShareKit source code when configuring, you s
 
 Once your custom configurator has been written, ShareKit needs to be made aware of its existence. This should be done as early as possible in your application's lifecycle, preferably in the `applicationDidFinishLaunching:` method of your `UIApplicationDelegate`. The necessary line of code is (assuming your configuration delegate is called `MySHKConfigurator`):
 
-    DefaultSHKConfigurator *configurator = [[MySHKConfigurator alloc] init];
-    [SHKConfiguration sharedInstanceWithConfigurator:configurator];
-    [configurator release];
+    id <SHKConfigurationDelegate> configurator = [[MySHKConfigurator alloc] init];
+    [SHKConfiguration sharedInstanceWithDelegate:configurator];
     
 ### Preprocessor Configuration (deprecated)
 
