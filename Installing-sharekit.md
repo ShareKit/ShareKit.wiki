@@ -62,6 +62,7 @@ Not everyone is interested in integrating with _all_ of the services supported b
 [[http://github.com/ShareKit/ShareKit-Wiki-Graphics/raw/master/how-to-remove-sharers.PNG |frame|alt=Delete services you won't be using]]
 
 _Caution:_ Be careful if you delete the Actions of "Email" and/or "Text Message". There is code in the `+[SHK initialize]` method that swizzles the `viewDidDisappear:` on the system `MFMailComposeViewController` and `MFMessageComposeViewController` classes with custom SHK category methods defined in those Actions. If you delete them, and use ShareKit and then try to use a `MFMailComposeViewController` or `MFMessageComposeViewController` in your program, it will crash when they are dismissed. If you must remove those actions, make sure to comment out the swizzling code in `+[SHK initialize]`.
+- If you delete the 'Email' action, you'll also need to comment out the '#import "SHKMail.h"'.....
 
 Step 3: Configuration
 ---------------------
