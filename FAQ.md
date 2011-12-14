@@ -124,3 +124,31 @@ or some sharers (Tumblr, Google reader) use email as username:
 **Q: How can I enable thorough debug console output for ShareKit?**
 
 Uncomment line 33 in `DefaultSHKConfigurator.h`
+
+**Q: Can I enable auto–share for certain services?**
+
+Yes. Some sharers is auto-share disabled by default. The easiest way to enable auto–share is to create a class Category for each SHKSharer and override "- (BOOL)shouldAutoShare" method. For example:
+```objective-c
+// SHK+Autoshare.h
+#import "SHKTwitter.h"
+#import "SHKFacebook.h"
+
+@interface SHKTwitter(Autoshare)
+@end
+
+@interface SHKFacebook(Autoshare)
+@end
+```
+
+```objective-c
+// SHK+Autoshare.m
+#import "SHK+Autoshare.h"
+
+@implementation SHKTwitter(Autoshare)
+- (BOOL)shouldAutoShare { return YES; }
+@end
+
+@implementation SHKFacebook(Autoshare)
+- (BOOL)shouldAutoShare { return YES; }
+@end
+```
