@@ -7,10 +7,10 @@ Step 1: Get ShareKit files (add as submodule)
 
 In terminal navigate to the root of your project directory and run these commands (assuming your project is a git repo)
 
-    git submodule add -b development git://github.com/ShareKit/ShareKit.git Submodules/ShareKit
+    git submodule add git://github.com/ShareKit/ShareKit.git Submodules/ShareKit
     git commit -m 'ShareKit added as submodule'
 
-This creates new submodule, downloads the files (currently development branch) to Submodules/ShareKit directory within your project and creates new commit with updated git repo settings.
+This creates new submodule, downloads the files to Submodules/ShareKit directory within your project and creates new commit with updated git repo settings.
 
 Now navigate to the newly created ShareKit dir and download all submodules files
 
@@ -44,7 +44,8 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * SystemConfiguration.framework
 * Security.framework
 * MessageUI.framework
-* CFNetwork.framework
+* CFNetwork.framework (for Flickr)
+* CoreLocation.framework (for Foursquare)
 * Twitter.framework (it is new in iOS 5, so if you deploy to older versions of iOS, mark it optional)
 
 If you are missing any frameworks, right click the 'Frameworks' group and select Add -> Existing Frameworks. Select the framework you are missing and add it to your project.
