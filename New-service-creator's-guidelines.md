@@ -3,7 +3,7 @@ The new service should inherit as much functionality as possible from ShareKit's
 *  **SHKOAuthSharer** for services using OAuth for authentication
 * **SHKSharer** for all other services
 
-For creating a new service, please carefully follow the steps in original [developer's guidelines](http://getsharekit.com/add/). There is a lot of useful and still valid info. Here is a couple of further advices, which are specific to ShareKit 2.0:
+For creating a new service, please carefully follow the steps in original [developer's guidelines](http://getsharekit.com/add/). There is a lot of useful and still valid info - **especially the templates with amazing comments, which can guide you easily through the implementation process**. Here is a couple of further advices, which are specific to ShareKit 2.0:
 
 * before using a new UI string, please look at existing strings in localizable.strings. The english file is the definite list of strings used in ShareKit so far. If you decide to use existing string, there is no need to translate it, and your sharer is already localized in all supported languages. **If you really need to add new strings, please add them to the end of english localizable.strings in new paragraph and comment what sharer they are for**, so that it is easier for translators to find what's new to translate.
 
