@@ -9,6 +9,6 @@ For creating a new service, please carefully follow the steps in original [devel
 
 * sometimes programmers need to show logged in usernames somewhere in the app. If the service uses OAuth for authentication, this info is not stored locally - we need to fetch it from the service after successful login. We introduced new SHKItem's shareType SHKShareTypeUserInfo. If your service uses OAuth, please implement it. Look at SHKTwitter, or SHKFacebook to get an idea.
 
-* ShareKit has a form (**SHKFormController**) used for editing the share content. This one is not ideal when you expect the user to write longer text message, but is suitable if the service requires some other settings such as tags, private settings etc. For sharers, which use only a text field you can choose alternative form (**SHKFormControllerLargeTextField**). Please see, how it is used in SHKTwitter and SHKFacebook.
+* ShareKit has a form (`SHKFormController`) used for editing the share content. This one is not ideal when you expect the user to write longer text message, but is suitable if the service requires some other settings such as tags, private settings etc. For sharers, which use only a text field you can choose alternative form (`SHKFormControllerLargeTextField`). Please see, how it is used in SHKTwitter and SHKFacebook.
 
-* The place to add app's API keys is primarily DefaultSHKConfigurator.m . Old Config.h way of configuring ShareKit is deprecated.
+* The place to add app's API keys is primarily `DefaultSHKConfigurator.m` . Old `Config.h` way of configuring ShareKit is deprecated.
