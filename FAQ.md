@@ -94,6 +94,18 @@ A: YES. You can use SHKCustomActionSheet, and override
 ```
 if you do this, it is recommended that you first copy SHKCustomActionSheet.m file outside of ShareKit submodule folder, and replace the file in the project instead of original ShareKit version. Then edit the "outside" file. This way it will not interfere with ShareKit submodule updates. 
 
+**Q: How can I contribute to the project?**
+
+* compare your language's localizable.strings file with english. If there are some strings missing, please add them and make a pull request. You do not have to got through the whole english file - the newly added strings should be at the end of the english file.
+* if you have any issue, crash etc please report it (if possible, include crash report too)
+* if you think of some enhancement, or missing feature, open an issue.
+* if you have any pull request on original ShareKit, or made an adjustment on your fork, and think that it would be benefit for the community, feel free to open a pull request
+
+**Q: I would like to add a new sharer. Where to start?**
+
+All the necessary information is [here](https://github.com/ShareKit/ShareKit/wiki/New-service-creator's-guidelines).
+
+
 **Q: I see ShareKit is translated to many languages. I have noticed, that in my app ShareKit speaks only languages my app speaks too.**
 
 You must set CFBundleAllowMixedLocalizations (or "Localized resources can be mixed” in XCode) to YES to allow frameworks to use extra languages.
@@ -120,10 +132,6 @@ or some sharers (Tumblr, Google reader) use email as username:
 ```objective-c
     [SHK getAuthValueForKey:@"email" forSharer:sharerId];
 ```
-
-**Q: I would like to add a new sharer. Where to start?**
-
-All the necessary information is [here](https://github.com/ShareKit/ShareKit/wiki/New-service-creator's-guidelines).
 
 **Q: How can I enable thorough debug console output for ShareKit?**
 
