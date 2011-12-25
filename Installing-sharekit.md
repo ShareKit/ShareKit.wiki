@@ -18,27 +18,9 @@ Now navigate to the newly created ShareKit dir and download all submodules files
     git submodule init
     git submodule update
 
-_Download includes ShareKit, its submodules and an example project._
-
 Thanks to the fact, that you added ShareKit as submodule, it is easy to keep it updated to the newest version. For information on how to update, see [FAQ](https://github.com/ShareKit/ShareKit/wiki/FAQ).
 
-** MISSING FILES IN ShareKit 2.0? **
-
-Examining the folders in ShareKit 2.0 you will find several missing files (red file names).
-
-You also will need to download the Facebook SDK
-https://github.com/facebook/facebook-ios-sdk
-Copy the Facebook SDK SRC folder into the <ShareKitProject>/Submodules/facebook-ios-sdk/ folder
-
-And you will need the JSONKit files
-http://github.com/johnezang/JSONKit
-Copy the two files (JSONKit.h and JSONKit.m) into the <ShareKitProject>/Submodules/JSONKit/ folder
-
-However, you may need to remove the JSONKit.m file from the ShareKit project to get it to compile correctly. Looks like there may be another entity that brings in the JSONKit.m file?? This was found in Xcode 4.2.1 targeting iOS 5.0.
-
-Now the ShareKit 2.0 sample project should compile. :-)
-
-***Please edit this part of the "Installing ShareKit" page to make it a bit more user friendly. Such as how to use the "git submodule add" to correctly get and update the missing Facebook and JSONKit files.
+_if your project does not compile after adding ShareKit, it may happen that you have not downloaded submodules files (they should be in ShareKit/Submodules). In this case please follow carefully instructions above._
 
 Step 2: Add ShareKit to your project
 ------------------------------------
