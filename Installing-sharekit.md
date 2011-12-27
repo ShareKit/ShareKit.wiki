@@ -35,7 +35,7 @@ Drag the ShareKit Group from the example project into your project's Groups & Fi
 
 Make sure the _"Copy items into destination group's folder (if needed)"_ checkbox is _UNchecked_.
 
-XCode 4 note: adding the files is different in Xcode 4 - first, make sure your ShareKit project window is closed, then you drag the ShareKit.xcodeproj file (from a Finder window) to your project. You should see the proj tree open up, and then you should be able to drag ShareKit group as stated above. You should then just remove ShareKit.xcodeproj from your project, no use for it there... :)
+XCode 4 note: adding the files is different in Xcode 4 - first, make sure your ShareKit project window is closed, then you drag the ShareKit.xcodeproj file (from a Finder window) to your project. You should see the ShareKit's proj tree open up within your project in XCode, and then you should be able to drag ShareKit group as stated above. You then **must remove ShareKit.xcodeproj (whole ShareKit project) from your project**, so that it does not interfere with your project.
 
 **Add Frameworks**
 
