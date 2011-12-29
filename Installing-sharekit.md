@@ -2,10 +2,12 @@ Step 0: Prerequisites
 ---------------------
 You'll need at least XCode 3.2.
 
-Step 1: Get ShareKit files (add as submodule)
+Step 1: Get ShareKit files (add as Git submodule)
 ----------------
 
-In terminal navigate to the root of your project directory and run these commands (assuming your project is a git repo)
+_Info for people, who do not use git yet: The process of getting ShareKit files is very simple and quick, if your project is a Git repo. If it is not, you can create one easily in terminal app entering `git init` in the root of your project directory. If you decide not to use git, you will have to download all ShareKit files + separately download each submodule, and put the files in corresponding subdirectory of ShareKit/Submodules._
+
+In terminal navigate to the root of your project directory and run these commands (assuming your project is a git repo):
 
     git submodule add git://github.com/ShareKit/ShareKit.git Submodules/ShareKit
     git commit -m 'ShareKit added as submodule'
