@@ -60,7 +60,7 @@ If you aren't already, you'll want to make sure your base SDK is set to Latest i
 
 **Trim Cruft**
 
-Not everyone is interested in integrating with _all_ of the services supported by ShareKit. To avoid bloating your app with unused code, browse in the Xcode navigation area to ShareKit/Sharers/Services/, select the folders you won't be needing, and simply delete them (Edit->Delete, or right-click/control-click->Delete). Be sure to delete them from Xcode project only, not from the tree (filesystem), so that does not interfere with git updates. ShareKit should still compile just fine, and the missing services will automatically disappear from the in-app list of sharing options. 
+Not everyone is interested in integrating with _all_ of the services supported by ShareKit. To avoid bloating your app with unused code, browse in the Xcode navigation area to ShareKit/Sharers/Services/, select the folders you won't be needing, and simply delete them (Edit->Delete, or right-click/control-click->Delete). Be sure to delete them from Xcode project only, not from the tree (filesystem), so that it does not interfere with git updates. ShareKit should still compile just fine, and the missing services will automatically disappear from the in-app list of sharing options. 
 
 [[http://github.com/ShareKit/ShareKit-Wiki-Graphics/raw/master/how-to-remove-sharers.PNG |frame|alt=Delete services you won't be using]]
 
