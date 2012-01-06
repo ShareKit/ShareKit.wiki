@@ -60,14 +60,12 @@ If you aren't already, you'll want to make sure your base SDK is set to Latest i
 
 **Trim Cruft**
 
-Not everyone is interested in integrating with _all_ of the services supported by ShareKit. To avoid bloating your app with unused code, browse in the Xcode navigation area to ShareKit/Sharers/Services/, select the folders you won't be needing, and simply delete them. (Edit->Delete, or right-click/control-click->Delete) ShareKit should still compile just fine, and the missing services will automatically disappear from the in-app list of sharing options.
+Not everyone is interested in integrating with _all_ of the services supported by ShareKit. To avoid bloating your app with unused code, browse in the Xcode navigation area to ShareKit/Sharers/Services/, select the folders you won't be needing, and simply delete them (Edit->Delete, or right-click/control-click->Delete). Be sure to delete them from Xcode project only, not from the tree (filesystem), so that does not interfere with git updates. ShareKit should still compile just fine, and the missing services will automatically disappear from the in-app list of sharing options. 
 
 [[http://github.com/ShareKit/ShareKit-Wiki-Graphics/raw/master/how-to-remove-sharers.PNG |frame|alt=Delete services you won't be using]]
 
 _Caution:_ Be careful if you delete the Actions of "Email" and/or "Text Message". There is code in the `+[SHK initialize]` method that swizzles the `viewDidDisappear:` on the system `MFMailComposeViewController` and `MFMessageComposeViewController` classes with custom SHK category methods defined in those Actions. If you delete them, and use ShareKit and then try to use a `MFMailComposeViewController` or `MFMessageComposeViewController` in your program, it will crash when they are dismissed. If you must remove those actions, make sure to comment out the swizzling code in `+[SHK initialize]`.
 - If you delete the 'Email' action, you'll also need to comment out the '#import "SHKMail.h"'.....
-
-_Caution-2:_ If you delete Facebook service, you will also be deleting `SHKFormControllerLargeTextField.[m|h]` which are used in the Twitter service.
 
 Step 3: Configuration
 ---------------------
