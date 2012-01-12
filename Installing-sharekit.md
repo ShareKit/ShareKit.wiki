@@ -117,6 +117,10 @@ Here are the 3 steps together. In this example we'll share a URL:
     
       // Get the ShareKit action sheet
       SHKActionSheet *actionSheet = [SHKActionSheet actionSheetForItem:item];
+
+      // ShareKit detects top view controller (the one intended to present ShareKit UI) automatically,
+      // but sometimes it may not find one. To be safe, set it explicitly
+      [SHK setRootViewController:self];
     
       // Display the action sheet
       [actionSheet showFromToolbar:navigationController.toolbar];
