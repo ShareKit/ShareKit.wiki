@@ -7,20 +7,20 @@ Most of the web services that ShareKit integrates require you to use an API key 
 
 You have to sign up for each api key, but they are all free and sign-ups are quick. Here are [[some links|3rd Party API Links]] that might help you get through the process even quicker.
 
-If you look at DefaultSHKConfigurationDelegate.m file, you will see instructions and links for each web service, which should help you to go through this smoothly.
+If you look at DefaultSHKConfigurator.m file, you will see instructions and links for each web service, which should help you to go through this smoothly.
 
 ## Configuration Methods
 
 ShareKit is intended to be incorporated as a submodule, and we moved configuration out of the ShareKit source code. This is a significant change, if you were used to configure it old `SHKConfig.h` way. The old way is still working for compatibility with older apps.
 
-### DefaultSHKConfigurationDelegate subclass configuration
+### DefaultSHKConfigurator subclass configuration
 
-To avoid the issue of modifying the ShareKit source code when configuring, you should create `DefaultSHKConfigurationDelegate` subclass, and save it outside of ShareKit folder. `DefaultSHKConfigurationDelegate` is a configuration template, and provides empty (or default) implementations for all of the configuration methods. In your subclass, override the methods for which you have a custom configuration value.
+To avoid the issue of modifying the ShareKit source code when configuring, you should create `DefaultSHKConfigurator` subclass, and save it outside of ShareKit folder. `DefaultSHKConfigurator` is a configuration template, and provides empty (or default) implementations for all of the configuration methods. In your subclass, override the methods for which you have a custom configuration value.
 
 Once your custom configurator has been written, ShareKit needs to be made aware of its existence. This should be done as early as possible in your application's lifecycle, preferably in the `applicationDidFinishLaunching:` method of your `UIApplicationDelegate`. The necessary line of code is (assuming your configuration delegate is called `MySHKConfigurator`):
 
-    id <SHKConfigurationDelegate> configurator = [[MySHKConfigurator alloc] init];
-    [SHKConfiguration sharedInstanceWithDelegate:configurator];
+    DefaultSHKConfigurator *configurator = [[MySHKConfigurator alloc] init];
+    [SHKConfiguration sharedInstanceWithConfigurator:configurator];
     
 ### Preprocessor Configuration (deprecated)
 
