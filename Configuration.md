@@ -28,4 +28,4 @@ The original method of configuring ShareKit was to modify the provided `SHKConfi
 
 For those who wish to configure ShareKit this way, the configuration file is located at `sharekit/Classes/ShareKit/SHKConfig.h`. The comments around each preprocessor definition in the file explain the acceptable values.
 
-Please be aware, that new configuration items are being added only to DefaultSHKConfigurationDelegate. SHKConfig.h should be considered as deprecated.
+Please be aware, that new configuration items are being added only to DefaultSHKConfigurator. SHKConfig.h should be considered as deprecated.
