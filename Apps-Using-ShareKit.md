@@ -4,7 +4,7 @@
 2. [foodgawker](http://itunes.apple.com/us/app/foodgawker/id428828418?mt=8) - Why keyword search for recipes? Let your eyes discover what you want by browsing tens of thousands of beautifully photographed food images.
 3. [Countdown Me](http://itunes.apple.com/us/app/countdown-me/id400459849?mt=8) - Beautiuseful way to track remaining days and count down to Calendar events right on your home screen — see remaining days without opening the app
 4. [The Moron Quiz](http://itunes.apple.com/us/app/the-moron-quiz/id412539501?ls=1&mt=8) - fun and clever quiz to test your smarts!
-
+5. [Irekia](http://itunes.apple.com/es/app/irekia/id383327242?mt=8) - Follow the activity of the Basque Government through news, pictures, and videos.
 
 
 **If you're using ShareKit in your app, please comment on [this Issue](https://github.com/ShareKit/ShareKit/issues/141).**
