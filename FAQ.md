@@ -112,7 +112,15 @@ You must set CFBundleAllowMixedLocalizations (or "Localized resources can be mix
 
 **Q: Is there any way to find username logged in each service?**
 
-Yes. There are two ways services interact with ShareKit - some store credentials in user's keychain, some do not. If they do not, ShareKit has to fetch and store available user info (e.g. username) after successful login in NSUserDefaults. 
+Yes. There are two ways services interact with ShareKit - some store credentials in user's keychain, some do not. If they do not, you have to fetch available user info (e.g. username):
+```
+[SHKFacebook getUserInfo];
+```
+or
+```
+[SHKTwitter getUserInfo];
+```
+The user info is then fetched and stored in kSHK<sharerName>UserInfo> key in NSUserDefaults. You might want to wait for `@"SHKSendDidFinish"` notification and then update your UI. Some examples how to retrieve actual user names are bellow:
 
 Facebook:
 ```objective-c
@@ -124,7 +132,7 @@ Twitter (pre iOS 5. In iOS 5 you have to ask account framework for available twi
     NSDictionary *twitterUserInfo = [[NSUserDefaults standardUserDefaults] objectForKey:@"kSHKTwitterUserInfo"];
     NSString *twUserName = [twitterUserInfo objectForKey:@"screen_name"];
 ```
-other sharers (sharer ID is a name of the sharer's class, e.g. SHKTumblr):
+basic (non OAuth) sharers (sharer ID is a name of the sharer's class, e.g. SHKTumblr):
 ```objective-c
     [SHK getAuthValueForKey:@"username" forSharer:sharerId];
 ```
