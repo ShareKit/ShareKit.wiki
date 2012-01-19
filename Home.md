@@ -24,6 +24,6 @@ Check our [FAQ](https://github.com/ShareKit/ShareKit/wiki/FAQ) section.
 
 ----
 
-ShareKit includes pre-complied work from Jon Crosby ([OAuthConsumer](http://code.google.com/p/oauthconsumer/)), Facebook ([FBConnect](http://facebook.com/)), and Buzz Andersen ([SFHFKeychainUtils](http://github.com/ldandersen/scifihifi-iphone/tree/master/security)).
+ShareKit includes pre-compiled work from Jon Crosby ([OAuthConsumer](http://code.google.com/p/oauthconsumer/)), Facebook ([FBConnect](https://github.com/ShareKit/facebook-ios-sdk)), johnezang ([JSONKit](https://github.com/johnezang/JSONKit)), Lukhnos D. Liu ([Objective Flickr](https://github.com/lukhnos/objectiveflickr)) and Sam Soffes ([SSKeychain](https://github.com/samsoffes/sskeychain)).
 
 ShareKit is licensed by the [MIT Open Source License](http://getsharekit.com/license).
