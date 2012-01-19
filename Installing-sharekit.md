@@ -1,6 +1,7 @@
 Step 0: Prerequisites
 ---------------------
-You'll need at least XCode 3.2.
+You'll need at least Xcode 3.2 and run ShareKit on devices with iOS 4.x and newer.
+
 
 Step 1: Get ShareKit files (add as Git submodule)
 ----------------
