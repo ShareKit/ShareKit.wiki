@@ -96,7 +96,7 @@ if you do this, it is recommended that you first copy SHKCustomActionSheet.m fil
 
 **Q: How can I contribute to the project?**
 
-* the biggest help is to test, or at least review pull requests. How to test a pull request:
+* the biggest help is to test, or at least review pull requests. The more people test or judge pull requests, the greater is the speed of innovations. The better ShareKit becomes. How to test a pull request:
     1. Make and checkout a new test branch from master on your repo.
 ```
 git checkout master
