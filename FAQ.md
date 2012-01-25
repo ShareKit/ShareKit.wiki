@@ -96,7 +96,31 @@ if you do this, it is recommended that you first copy SHKCustomActionSheet.m fil
 
 **Q: How can I contribute to the project?**
 
-* compare your language's localizable.strings file with english. If there are some strings missing, please add them and make a pull request. You do not have to got through the whole english file - the newly added strings should be at the end of the english file.
+* the biggest help is to test, or at least review pull requests. How to test a pull request:
+    1. Make and checkout a new test branch from master on your repo.
+```
+git checkout master
+git branch test<Feature>
+git checkout test<Feature>
+```
+    2. Synchronize it with upstream master (ShareKit's master), so that it is up to date
+```
+git fetch upstream
+git merge upstream/master
+```
+    3. add remote pull requester's fork to your git repo as a remote
+```
+git remote add <requester> git@github.com:<requester>/ShareKit.git
+```
+    4. find pull request's branch and pull this branch to your new test branch
+```
+git fetch <requester>
+git merge <requester>/<pull request's branch>
+```
+    5. test and give feedback
+* compare your language's localizable.strings file with english. If there are some strings missing, please add them and make a pull request. You do not have to got through the whole english file - the newly added strings should be at the end of the english file. If your language is missing, please consider making a translation.
+* read through the issues from time to time. Some of them are not issues, but new ideas. You can express an opinion - is it useful? Or harmful? Too specific or too complicating?? Why do you think so?
+* if you see some issues you can help to resolve, do so.
 * if you have any issue, crash etc please report it (if possible, include crash report too)
 * if you think of some enhancement, or missing feature, open an issue.
 * if you have any pull request on original ShareKit, or made an adjustment on your fork, and think that it would be benefit for the community, feel free to open a pull request
