@@ -6,7 +6,7 @@ A: It is done in terminal. Assuming you are in your project' root directory, go 
 
 and download newest version of ShareKit:
 
-    git checkout development
+    git checkout master
     git pull
 
 It can happen, that also ShareKit is using newer version of its submodules, or some new are added. Make sure you download them too(*):
