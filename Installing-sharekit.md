@@ -23,8 +23,6 @@ Now navigate to the newly created ShareKit dir and download all submodules files
 
 Thanks to the fact, that you added ShareKit as submodule, it is easy to keep it updated to the newest version. For information on how to update, see [FAQ](https://github.com/ShareKit/ShareKit/wiki/FAQ).
 
-_if your project does not compile after adding ShareKit, it may happen that you have not downloaded submodules files (they should be in ShareKit/Submodules). In this case please follow carefully instructions above._
-
 Step 2: Add ShareKit to your project
 ------------------------------------
 
@@ -68,12 +66,27 @@ Not everyone is interested in integrating with _all_ of the services supported b
 _Caution:_ Be careful if you delete the Actions of "Email" and/or "Text Message". There is code in the `+[SHK initialize]` method that swizzles the `viewDidDisappear:` on the system `MFMailComposeViewController` and `MFMessageComposeViewController` classes with custom SHK category methods defined in those Actions. If you delete them, and use ShareKit and then try to use a `MFMailComposeViewController` or `MFMessageComposeViewController` in your program, it will crash when they are dismissed. If you must remove those actions, make sure to comment out the swizzling code in `+[SHK initialize]`.
 - If you delete the 'Email' action, you'll also need to comment out the '#import "SHKMail.h"'.....
 
-Step 3: Configuration
+Step 3: Smoke Test
+---------------------
+
+Build your project. If it won't build, try these troubleshooting steps.
+
+### Issue: "Automatic Reference Counting Issue"
+ShareKit, and the submodules used by ShareKit, uses manual reference counting and therefore won't compile in projects that use Xcode 4's new Automatic Reference Counting. If you're getting ARC errors:
+
+ 1. In your _target_ settings, under "Build Phases", expand the "Compile Sources" section.
+ 2. Select the all of the files* that are causing you problems and hit 'return' (Don't [double-click](http://indieambitions.com/iphone-dev/quick-tip-disabling-arc-multiple-files/).)
+ 3. Paste this flag (even if Xcode isn't showing you the editing field) and hit 'return': `-fno-objc-arc` to disable ARC for those files.
+
+### Issue: "error: no such file or directory:"
+You may not have the submodules installed correctly. Compare the contents of ShareKit/Submodules with the list in ShareKit/.gitmodules. If the submodules _aren't_ installed, you may have to go back and _very carefully_ follow the instructions in Step 1.
+
+Step 4: Configuration
 ---------------------
 
 See the [[Configuration]] page.
 
-Step 4: Calling ShareKit
+Step 5: Calling ShareKit
 ------------------------
 
 **Import the ShareKit Header**
@@ -134,7 +147,7 @@ Note: How/Where you display the action sheet is up to you. On an iPad you may wa
 
 To see examples sharing other types of content (images, text, or files) see [additional documentation at getsharekit.com](http://getsharekit.com/docs/) or the example project included in the ShareKit download.
 
-Step 5: Offline Sharing
+Step 6: Offline Sharing
 -----------------------
 
 If your app can be used without an internet connection, you should support offline sharing. Luckily, this means only adding one additional line of code.
