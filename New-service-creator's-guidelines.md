@@ -12,3 +12,5 @@ For creating a new service, please carefully follow the steps in original [devel
 * ShareKit has a form (`SHKFormController`) used for editing the share content. This one is not ideal when you expect the user to write longer text message, but is suitable if the service requires some other settings such as tags, private settings etc. For sharers, which use only a text field you can choose alternative form (`SHKFormControllerLargeTextField`). Please see, how it is used in SHKTwitter and SHKFacebook.
 
 * The place to add app's API keys is primarily `DefaultSHKConfigurator.m` . Old `Config.h` way of configuring ShareKit is deprecated. Please add API keys for ShareKit demo app - this will greatly simplify maintenance of ShareKit.
+
+* For better understanding of ShareKit flow there is ShareKit's flowchart in the [downloads](https://github.com/ShareKit/ShareKit/downloads) section.
