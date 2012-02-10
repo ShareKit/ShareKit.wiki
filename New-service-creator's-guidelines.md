@@ -13,4 +13,4 @@ For creating a new service, please carefully follow the steps in original [devel
 
 * The place to add app's API keys is primarily `DefaultSHKConfigurator.m` . Old `Config.h` way of configuring ShareKit is deprecated. Please add API keys for ShareKit demo app - this will greatly simplify maintenance of ShareKit.
 
-* For better understanding of ShareKit flow there is ShareKit's flowcharts in the [downloads](https://github.com/ShareKit/ShareKit/downloads) section. Pay attention to blue objects, everything else should be handled by the ShareKit framework.
+* For better understanding of ShareKit flow there are ShareKit's flowcharts in the [downloads](https://github.com/ShareKit/ShareKit/downloads) section. Pay attention to blue objects, everything else should be handled by the ShareKit framework.
