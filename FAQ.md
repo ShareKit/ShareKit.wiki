@@ -171,7 +171,7 @@ Uncomment line 33 in `DefaultSHKConfigurator.h`
 
 **Q: Can I enable auto–share for certain services?**
 
-Yes. Some sharers is auto-share disabled by default. The easiest way to enable auto–share is to create a class Category for each SHKSharer and override "- (BOOL)shouldAutoShare" method. For example:
+Yes. Some sharers is auto-share disabled by default. The easiest way to enable auto–share is to create a class Category for each SHKSharer and override `- (BOOL)shouldAutoShare` method. For example:
 ```objective-c
 // SHK+Autoshare.h
 #import "SHKTwitter.h"
@@ -196,3 +196,7 @@ Yes. Some sharers is auto-share disabled by default. The easiest way to enable a
 - (BOOL)shouldAutoShare { return YES; }
 @end
 ```
+
+**Q: Is there a flowchart of ShareKit's workflow?**
+
+Yes. You can find them in downloads section. They are of high level, some details are simplified in order to get an overall picture how SHK works. White objects are a functionality of base sharer classes (`SHKSharer` and `SHKOAuthSharer`. Blue objects are the responsibility of specific sharer subclasses. Yellow are settings from `DefaultSHKConfigurator`.
