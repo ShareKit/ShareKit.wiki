@@ -199,4 +199,4 @@ Yes. Some sharers is auto-share disabled by default. The easiest way to enable a
 
 **Q: Is there a flowchart of ShareKit's workflow?**
 
-Yes. You can find them in downloads section. They are of high level, some details are simplified in order to get an overall picture how SHK works. White objects are a functionality of base sharer classes (`SHKSharer` and `SHKOAuthSharer`. Blue objects are the responsibility of specific sharer subclasses. Yellow are settings from `DefaultSHKConfigurator`.
+Yes. You can find them in [downloads](https://github.com/ShareKit/ShareKit/downloads) section. They are of high level, some details are simplified in order to get an overall picture how SHK works. White objects are a functionality of base sharer classes (`SHKSharer` and `SHKOAuthSharer`. Blue objects are the responsibility of specific sharer subclasses. Yellow are settings from `DefaultSHKConfigurator`.
