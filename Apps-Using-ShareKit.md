@@ -7,4 +7,4 @@
 5. [Irekia](http://itunes.apple.com/es/app/irekia/id383327242?mt=8) - Follow the activity of the Basque Government through news, pictures, and videos.
 
 
-**If you're using ShareKit in your app, please comment on [this Issue](https://github.com/ShareKit/ShareKit/issues/141).**
+**Feel free to add your application to the list.**
