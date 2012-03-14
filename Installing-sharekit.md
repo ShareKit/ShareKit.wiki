@@ -21,7 +21,7 @@ Now navigate to the newly created ShareKit dir and download all submodules files
     git submodule init
     git submodule update
 
-Thanks to the fact, that you added ShareKit as submodule, it is easy to keep it updated to the newest version. For information on how to update, see [FAQ](https://github.com/ShareKit/ShareKit/wiki/FAQ).
+Thanks to the fact that you added ShareKit as submodule, it is easy to keep it updated to the newest version. For information on how to update, see [FAQ](https://github.com/ShareKit/ShareKit/wiki/FAQ).
 
 Step 2: Add ShareKit to your project
 ------------------------------------
