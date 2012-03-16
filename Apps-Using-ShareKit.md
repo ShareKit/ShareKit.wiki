@@ -5,6 +5,7 @@
 3. [Countdown Me](http://itunes.apple.com/us/app/countdown-me/id400459849?mt=8) - Beautiuseful way to track remaining days and count down to Calendar events right on your home screen — see remaining days without opening the app
 4. [The Moron Quiz](http://itunes.apple.com/us/app/the-moron-quiz/id412539501?ls=1&mt=8) - fun and clever quiz to test your smarts!
 5. [Irekia](http://itunes.apple.com/es/app/irekia/id383327242?mt=8) - Follow the activity of the Basque Government through news, pictures, and videos.
+6. [Downcast](http://www.downcastapp.com) - A very cool podcatcher for iOS
 
 
 **Feel free to add your application to the list.**
