@@ -81,6 +81,9 @@ ShareKit, and the submodules used by ShareKit, uses manual reference counting an
 ### Issue: "error: no such file or directory:"
 You may not have the submodules installed correctly. Compare the contents of ShareKit/Submodules with the list in ShareKit/.gitmodules. If the submodules _aren't_ installed, you may have to go back and _very carefully_ follow the instructions in Step 1.
 
+### Issue: "'OAuthConsumer/OAToken.h' file not found" (or similar)
+If you have been using a library that is already part of ShareKit (e.g., SBJSON, facebook-ios-sdk, Twitter+OAuth, et. al), be sure to carefully remove references to those libraries. Don't forget to double check your Framework, Header, Library, and User Header Search Paths and remove any older, still-lingering references. (In your _project_ and/or _target_ settings, under "Build Settings", search for "Search Paths".)
+
 Step 4: Configuration
 ---------------------
 
