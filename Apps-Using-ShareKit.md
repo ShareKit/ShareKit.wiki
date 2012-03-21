@@ -7,5 +7,6 @@
 5. [Irekia](http://itunes.apple.com/es/app/irekia/id383327242?mt=8) - Follow the activity of the Basque Government through news, pictures, and videos.
 6. [Downcast](http://www.downcastapp.com) - A very cool podcatcher for iOS
 
+7. [WhoNews](http://www.who-news.com) - For the very latest Doctor Who News on iOS
 
 **Feel free to add your application to the list.**
