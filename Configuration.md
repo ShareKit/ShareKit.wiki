@@ -11,7 +11,7 @@ If you look at DefaultSHKConfigurator.m file, you will see instructions and link
 
 ## Configuration Methods
 
-ShareKit is intended to be incorporated as a submodule, and we moved configuration out of the ShareKit source code. This is a significant change, if you were used to configure it old `SHKConfig.h` way. The old way is still working for compatibility with older apps.
+ShareKit is intended to be incorporated as a submodule, and we moved configuration out of the ShareKit source code. This is a significant change, if you were used to configure it old `SHKConfig.h` way.
 
 ### DefaultSHKConfigurator subclass configuration
 
@@ -21,11 +21,3 @@ Once your custom configurator has been written, ShareKit needs to be made aware 
 
     DefaultSHKConfigurator *configurator = [[MySHKConfigurator alloc] init];
     [SHKConfiguration sharedInstanceWithConfigurator:configurator];
-    
-### Preprocessor Configuration (deprecated)
-
-The original method of configuring ShareKit was to modify the provided `SHKConfig.h` header file. It contains preprocessor definitions for each configuration parameter. This method is still supported, but isn't recommended because it requires modifying the ShareKit source code, which is inconvenient when ShareKit is included as a git submodule in your project.
-
-For those who wish to configure ShareKit this way, the configuration file is located at `sharekit/Classes/ShareKit/SHKConfig.h`. The comments around each preprocessor definition in the file explain the acceptable values.
-
-Please be aware, that new configuration items are being added only to DefaultSHKConfigurator. SHKConfig.h should be considered as deprecated.
