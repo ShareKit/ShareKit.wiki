@@ -27,53 +27,11 @@ Your project git repo treats submodules as a reference to particular commit - no
 
 **Q: How can I customize ShareKit's action sheet? I do not need "more..." button and just need to always show some specific services only. Say Twitter, Facebook and Mail.**
 
-The best solution **in this case** is **not to use ShareKit's action sheet** at all. Create your own UIActionSheet with three buttons, and simply call [ShareKit's convenience methods][1]. The benefit is, that you do not change ShareKit's code, and can get its updates easily, if you add it as submodule (see [installation][2]). Another difference is, that original ShareKit's action sheet shows most recently used service on top - you may not need this. Example:
-```objective-c
-#import "SHK.h" //include the ShareKit's header at the top of your class
+It is super-easy now:
 
-- (void)showShareActionSheet {    
-     
-    NSString *actionSheetTitle = [NSString stringWithFormat:NSLocalizedString(@"Share", nil)];
-       
-    UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:actionSheetTitle 
-                                                             delegate:self 
-                                                    cancelButtonTitle:nil
-                                               destructiveButtonTitle:nil 
-                                                    otherButtonTitles:@"ReadItLater", @"Twitter", nil];
-    
-    if ([MFMailComposeViewController canSendMail]) [actionSheet addButtonWithTitle:SHKLocalizedString(@"Email",nil)];
-   
-    [actionSheet addButtonWithTitle:NSLocalizedString(@"Cancel", @"Cancel button title")];
-    actionSheet.cancelButtonIndex = actionSheet.numberOfButtons-1;
-    
-    actionSheet.actionSheetStyle = UIActionSheetStyleBlackTranslucent;
-    
-    // Display the action sheet
-    [actionSheet showInView:self.view];
-    [actionSheet release];
-}
-
-- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-    
-    if (buttonIndex == actionSheet.cancelButtonIndex) return;
-    
-    NSDictionary *table = [[NSDictionary alloc] initWithObjectsAndKeys:@"SHKTwitter", @"Twitter", @"SHKFacebook", @"Facebook", @"SHKMail", SHKLocalizedString(@"Email", nil), nil];
-    NSString *sharersName = [actionSheet buttonTitleAtIndex:buttonIndex];
-    
-    Class SharersClass = NSClassFromString([table objectForKey:sharersName]);
-    [table release];
-    
-    // Create the item to share (in this example, a url)
-    NSURL *url = [NSURL URLWithString:@"http://getsharekit.com"];
-    SHKItem *item = [SHKItem URL:url title:@"ShareKit is Awesome!"];
-        
-    //call chosen sharer's convenience method. From this point on everything else is handled by ShareKit.
-    [SharersClass performSelector:@selector(shareItem:) withObject:item];    
-}
-```
-
-  [1]: http://www.getsharekit.com/docs/#specific-service
-  [2]: https://github.com/ShareKit/ShareKit/wiki/Installing-sharekit
+1. edit *SHKSharers.plist* to include only sharers you need. In case you do not need other sharers at all, you might want to delete their files too (in ShareKit/Sharers/Services or ShareKit/Sharers/Actions) for quicker project compilation.
+2. You can hide "more..." button in configurator. The setting is ```- (NSNumber*)showActionSheetMoreButton```
+3. You can disable favourites reordering in configurator. Normally last used sharer is on the top in ShareKit's action sheet. The setting is ```- (NSNumber*)autoOrderFavoriteSharers```
 
 **Q: Is it possible to make the shared item text or title slightly different for each sharer service?**
 
