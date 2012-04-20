@@ -190,7 +190,7 @@ and then add these methods
       return [self handleOpenURL:url];  
     }
 
-Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the key "URL types" (don't forget to replace [AppId] by your actual app id):
+Next, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the key "URL types" (don't forget to replace [AppId] by your actual app id):
 
 
 	+ URL types
@@ -198,3 +198,9 @@ Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the k
 			+ URL identifier   —    String ""
 			+ URL Schemes   —    Array
 				+ Item 0   —   fb[AppId]
+
+Finally, there are a few updates you need to make to your Facebook app. [Go to your app](https://developers.facebook.com/apps/) and choose 'Edit Settings' In the 'Basic' section, scroll down to 'Native iOS App' and expand the box. You'll need to input the following:
+
+1. **iOS Bundle ID:** com.yourcompany.YourAppName (match what you've got in your .plist)
+2. **iPhone/iPad app store id:** Your numeric App Store ID in iTunes Connect. If your app is not live in the store yet, you can use the ID of any active app, just make sure to change it before submitting your app to Apple.
+3. **Configure for iOS SSO:** Enabled
