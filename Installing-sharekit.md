@@ -3,7 +3,7 @@ Step 0: Prerequisites
 You'll need at least Xcode 4 with iOS5+ sdk and run ShareKit on devices with iOS 4.x and newer.
 
 
-Step 1: Get ShareKit files (add as Git submodule)
+Step 1: Get ShareKit files (as Git submodule)
 ----------------
 
 _Info for people, who do not use git yet: The process of getting ShareKit files is very simple and quick, if your project is a Git repo. If it is not, you can create one easily in terminal app entering `git init` in the root of your project directory. If you decide not to use git, you will have to download all ShareKit files + separately download each submodule, and put the files in corresponding subdirectory of ShareKit/Submodules._
@@ -25,17 +25,20 @@ Thanks to the fact that you added ShareKit as submodule, it is easy to keep it u
 Step 2: Add ShareKit to your project
 ------------------------------------
 
-**Copy files from example project**
+**Add ShareKit as xCode subproject**
 
-Open both the example project (that you downloaded in step 1 above) and your app's project in XCode.
+Open your app's project in Xcode. Make sure, that ShareKit project itself **is NOT opened** in xCode.
 
-Drag the ShareKit Group from the example project into your project's Groups & Files.
+Drag the ShareKit project file (ShareKit.xcodeproj) from Finder into your project navigator in xCode.
 
-[[http://getsharekit.com/i/install/drag.png |frame|alt=Copying files form ShareKit.xcodeproj to your project]]
+Now make small adjustments in your project's app target:
 
-Make sure the _"Copy items into destination group's folder (if needed)"_ checkbox is _UNchecked_.
-
-XCode 4 note: adding the files is different in Xcode 4 - first, make sure your ShareKit project window is closed, then you drag the ShareKit.xcodeproj file (from a Finder window) to your project. You should see the ShareKit's proj tree open up within your project in XCode, and then you should be able to drag ShareKit group as stated above. You then **must remove ShareKit.xcodeproj (whole ShareKit project) from your project**, so that it does not interfere with your project.
+1. add ShareKit's targets as depenedencies to your project's build phase: your project's app target - build phases - target dependencies add 2 new targets from ShareKit subproject: "Static Library" and "Resource Bundle"
+2. add ShareKit's "libShareKit.a" to your project's Link Binary With Libraries build phase
+3. add ShareKit's "Resource Bundle" to your project's Copy Bundle Resources build phase: expand shareKit subproject - expand products - move "ShareKit.bundle" to Copy Bundle Resources build phase in your project's target
+4. change your project's app target build settings:
+  - _User header search paths_: set it RECURSIVELY to the directory where you put submodules in. If you followed our install wiki, it should be Submodules/
+  - _Other Linker Flags_: -ObjC -all_load 
 
 **Add Frameworks**
 
@@ -48,34 +51,16 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * CoreLocation.framework (for Foursquare)
 * Twitter.framework (it is new in iOS 5, so if you deploy to older versions of iOS, mark it optional)
 
-If you are missing any frameworks, right click the 'Frameworks' group and select Add -> Existing Frameworks. Select the framework you are missing and add it to your project.
-
-[[http://getsharekit.com/i/install/frameworks.png |frame|alt=Adding frameworks in Xcode 3]]
+If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
 
 **Base SDK and Deployment Targets**
 
-If you aren't already, you'll want to make sure your base SDK is set to Latest iOS. You can still support older versions (back to 3.*) by setting your deployment target.
-
-**Trim Cruft**
-
-Not everyone is interested in integrating with _all_ of the services supported by ShareKit. To avoid bloating your app with unused code, browse in the Xcode navigation area to ShareKit/Sharers/Services/, select the folders you won't be needing, and simply delete them (Edit->Delete, or right-click/control-click->Delete). Be sure to delete them from Xcode project only, not from the tree (filesystem), so that it does not interfere with git updates. ShareKit should still compile just fine, and the missing services will automatically disappear from the in-app list of sharing options. 
-
-[[http://github.com/ShareKit/ShareKit-Wiki-Graphics/raw/master/how-to-remove-sharers.PNG |frame|alt=Delete services you won't be using]]
-
-_Caution:_ Be careful if you delete the Actions of "Email" and/or "Text Message". There is code in the `+[SHK initialize]` method that swizzles the `viewDidDisappear:` on the system `MFMailComposeViewController` and `MFMessageComposeViewController` classes with custom SHK category methods defined in those Actions. If you delete them, and use ShareKit and then try to use a `MFMailComposeViewController` or `MFMessageComposeViewController` in your program, it will crash when they are dismissed. If you must remove those actions, make sure to comment out the swizzling code in `+[SHK initialize]`.
-- If you delete the 'Email' action, you'll also need to comment out the '#import "SHKMail.h"'.....
+If you aren't already, you'll want to make sure your base SDK is set to Latest iOS. You can still support older versions (back to 4.*) by setting your deployment target.
 
 Step 3: Smoke Test
 ---------------------
 
 Build your project. If it won't build, try these troubleshooting steps.
-
-### Issue: "Automatic Reference Counting Issue"
-ShareKit, and the submodules used by ShareKit, uses manual reference counting and therefore won't compile in projects that use Xcode 4's new Automatic Reference Counting. If you're getting ARC errors:
-
- 1. In your _target_ settings, under "Build Phases", expand the "Compile Sources" section.
- 2. Select the all of the files* that are causing you problems and hit 'return' (Don't [double-click](http://indieambitions.com/iphone-dev/quick-tip-disabling-arc-multiple-files/).)
- 3. Paste this flag (even if Xcode isn't showing you the editing field) and hit 'return': `-fno-objc-arc` to disable ARC for those files.
 
 ### Issue: "error: no such file or directory:"
 You may not have the submodules installed correctly. Compare the contents of ShareKit/Submodules with the list in ShareKit/.gitmodules. If the submodules _aren't_ installed, you may have to go back and _very carefully_ follow the instructions in Step 1.
