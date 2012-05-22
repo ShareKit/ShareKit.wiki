@@ -18,8 +18,7 @@ This creates new submodule, downloads the files to Submodules/ShareKit directory
 Now navigate to the newly created ShareKit dir and download all submodules files
 
     cd Submodules/ShareKit
-    git submodule init
-    git submodule update
+    git submodule update --init --recursive
 
 Thanks to the fact that you added ShareKit as submodule, it is easy to keep it updated to the newest version. For information on how to update, see [FAQ](https://github.com/ShareKit/ShareKit/wiki/FAQ).
 
