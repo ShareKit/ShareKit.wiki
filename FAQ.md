@@ -29,7 +29,7 @@ Your project git repo treats submodules as a reference to particular commit - no
 
 It is super-easy now:
 
-1. edit *SHKSharers.plist* to include only sharers you need. In case you do not need other sharers at all, you might want to delete their files too (in ShareKit/Sharers/Services or ShareKit/Sharers/Actions) for quicker project compilation.
+1. copy *SHKSharers.plist* , give it different name and include only sharers you need. Add it to your project, and set it in your ```DefaultSHKConfigurator``` subclass in ```- (NSString*)sharersPlistName```. This way you do not need to change original SHKSharers.plist and can upgrade (pull) easily. 
 2. set desired sharers in configurator, in favorite sharers section. Otherwise you will see only those left from default setting.
 3. You can hide "more..." button in configurator. The setting is ```- (NSNumber*)showActionSheetMoreButton```
 4. You can disable favourites reordering in configurator. Normally last used sharer is on the top in ShareKit's action sheet. The setting is ```- (NSNumber*)autoOrderFavoriteSharers```
