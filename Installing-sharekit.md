@@ -30,15 +30,26 @@ Step 2: Add ShareKit to your project
 Open your app's project in Xcode. Make sure, that ShareKit project itself **is NOT opened** in xCode.
 
 Drag the ShareKit project file (ShareKit.xcodeproj) from Finder into your project navigator in xCode.
+![drag ShareKit project file](http://www.cocoaminers.com/files/ShareKitInstall2.jpg)
 
 Now make small adjustments in your project's app target:
 
 1. add ShareKit's targets as depenedencies to your project's build phase: your project's app target - build phases - target dependencies add 2 new targets from ShareKit subproject: "Static Library" and "Resource Bundle"
+![add ShareKit's targets](http://www.cocoaminers.com/files/ShareKitInstall2.1.jpg)
+
 2. add ShareKit's "libShareKit.a" to your project's Link Binary With Libraries build phase
+![add ShareKit lib](http://www.cocoaminers.com/files/ShareKitInstall2.2.jpg)
+
 3. add ShareKit's "Resource Bundle" to your project's Copy Bundle Resources build phase: expand shareKit subproject - expand products - move "ShareKit.bundle" to Copy Bundle Resources build phase in your project's target
+![add ShareKit resource bundle](http://www.cocoaminers.com/files/ShareKitInstall2.3.jpg)
+
 4. change your project's app target build settings:
+
   - _User header search paths_: set it RECURSIVELY to the directory where you put submodules in. If you followed our install wiki, it should be Submodules/
-  - _Other Linker Flags_: -ObjC -all_load 
+![user header search path](http://www.cocoaminers.com/files/ShareKitInstall2.4.1.jpg)
+
+  - _Other Linker Flags_: -ObjC -all_load
+![other linker flags](http://www.cocoaminers.com/files/ShareKitInstall2.4.2.jpg) 
 
 **Add Frameworks**
 
