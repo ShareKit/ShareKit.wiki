@@ -45,7 +45,7 @@ Now make small adjustments in your project's app target:
 
 4. change your project's app target build settings:
 
-  - _User header search paths_: set it RECURSIVELY to the directory where you put submodules in. If you followed our install wiki, it should be Submodules/
+  - _User header search paths_: set it RECURSIVELY to the directory where you put submodules in. If you followed our install wiki, it should be Submodules/ . Two asterisks are a sign, that you have checked Recursive option.
 ![user header search path](http://www.cocoaminers.com/files/ShareKitInstall2.4.1.jpg)
 
   - _Other Linker Flags_: -ObjC -all_load
