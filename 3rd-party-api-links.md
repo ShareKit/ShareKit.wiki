@@ -6,6 +6,7 @@ In order for sharing services to know which app is posting your user's content, 
 * Tumblr: http://www.tumblr.com/oauth/apps _(updated 9/13/11)_
 * Read It Later: http://readitlaterlist.com/api/signup/ _(updated 9/13/11)_
 * Bit.ly (for shortening URLs on Twitter) - http://bit.ly/account/register  _(updated 1/9/12)_
+* Flickr: http://www.flickr.com/services/apps/create/apply/
 
 ***
 **See something missing from the docs? [Edit this page](https://github.com/ShareKit/ShareKit/wiki/3rd-Party-API-Links/_edit)!**
