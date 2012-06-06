@@ -194,3 +194,15 @@ Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the k
 			+ URL identifier   —    String ""
 			+ URL Schemes   —    Array
 				+ Item 0   —   fb[AppId]
+
+Source code of your MyiPhoneApp-Info.plist should be look like this:
+
+    <key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fbYOUR_APP_ID</string>
+			</array>
+		</dict>
+	</array>
