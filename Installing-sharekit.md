@@ -62,6 +62,7 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * CoreLocation.framework (for Foursquare)
 * Twitter.framework (it is new in iOS 5, so if you deploy to older versions of iOS, mark it optional)
 * **CoreFoundation.framework (mark it optional, it is a workaround for [issue #394](https://github.com/ShareKit/ShareKit/pull/394))**
+* if you plan to use **print sharer**, and have **deployment target < iOS 4.2** you have to mark **UIKit.framework optional** too, unfortunately.
 
 If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
 
