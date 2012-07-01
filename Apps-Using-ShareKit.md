@@ -8,5 +8,6 @@
 6. [Downcast](http://www.downcastapp.com) - A very cool podcatcher for iOS
 7. [WhoNews](http://www.who-news.com) - For the very latest Doctor Who News on iOS
 8. [Love cards](http://itunes.apple.com/us/app/love-card-create-cute-fun/id499027768?ls=1&mt=8) - Send cute personalized love cards directly to your loved ones from your iPhone or iPad.
+9. [EgyptoName](http://www.prioregroup.com/iphone/egyptoname.aspx) - Translate your name and create a beautiful page using the Egyptian Hieroglyphics.
 
 **Feel free to add your application to the list.**
