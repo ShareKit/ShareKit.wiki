@@ -65,7 +65,12 @@ AND if you use "More..." button you should use subclass SHKShareMenu too, and an
     [super tableView:tableView didSelectRowAtIndexPath:indexPath];
 }
 ```
-if you do this, you should change the names of these classes in configurator to the names of your subclasses. 
+if you do this, you should override
+```
+- (Class)SHKActionSheetSubclass;
+- (Class)SHKShareMenuSubclass;
+```
+methods in your configurator and return names of your custom subclasses.
 
 **Q: How can I contribute to the project?**
 
