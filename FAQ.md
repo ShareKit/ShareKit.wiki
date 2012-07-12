@@ -34,24 +34,38 @@ It is super-easy now:
 3. You can hide "more..." button in configurator. The setting is ```- (NSNumber*)showActionSheetMoreButton```
 4. You can disable favourites reordering in configurator. Normally last used sharer is on the top in ShareKit's action sheet. The setting is ```- (NSNumber*)autoOrderFavoriteSharers```
 
-**Q: Is it possible to make the shared item text or title slightly different for each sharer service?**
+**Q: Is it possible to make the shared item text or other properties slightly different for each sharer service?**
 
-A: YES. You can use SHKCustomActionSheet, and override
+A: YES. You can create your own subclass of SHKActionSheet, and override
 ```objective-c
 - (void)dismissWithClickedButtonIndex:(NSInteger)buttonIndex animated:(BOOL)animate
 {
-    [self changeItemForService:buttonIndex];
+    NSString *sharersName = [actionSheet buttonTitleAtIndex:buttonIndex];    
+    [self changeItemForService:sharersName];
     [super dismissWithClickedButtonIndex:buttonIndex animated:animated];  
 }
 
-- (void)changeItemForService:(NSInteger)buttonIndex
+- (void)changeItemForService:(NSString *)sharer
 {
-    if (buttonIndex == 1) {
-        self.item.text = [self.item.text stringByAppendingString:@"suffix for service 1"];
+    if ([sharer isEqualToString:@"Facebook]) {
+        self.item.text = @"whatever";
     }
 }
 ```
-if you do this, it is recommended that you first copy SHKCustomActionSheet.m file outside of ShareKit submodule folder, and replace the file in the project instead of original ShareKit version. Then edit the "outside" file. This way it will not interfere with ShareKit submodule updates. 
+
+AND if you use "More..." button you should use subclass SHKShareMenu too, and analogically override
+
+```
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+
+    NSDictionary *rowData = [self rowDataAtIndexPath:indexPath];
+    if ([[rowData objectForKey:@"name"] isEqualToString:@"Twitter"]) {
+        self.item.text = @"whatever";
+    }
+    [super tableView:tableView didSelectRowAtIndexPath:indexPath];
+}
+```
+if you do this, you should change the names of these classes in configurator to the names of your subclasses. 
 
 **Q: How can I contribute to the project?**
 
