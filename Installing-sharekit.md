@@ -127,7 +127,7 @@ Here are the 3 steps together. In this example we'll share a URL:
     {
       // Create the item to share (in this example, a url)
       NSURL *url = [NSURL URLWithString:@"http://getsharekit.com"];
-      SHKItem *item = [SHKItem URL:url title:@"ShareKit is Awesome!"];
+      SHKItem *item = [SHKItem URL:url title:@"ShareKit is Awesome!" contentType:SHKURLContentTypeWebpage];
     
       // Get the ShareKit action sheet
       SHKActionSheet *actionSheet = [SHKActionSheet actionSheetForItem:item];
