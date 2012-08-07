@@ -21,3 +21,7 @@ Once your custom configurator has been written, ShareKit needs to be made aware 
 
     DefaultSHKConfigurator *configurator = [[MySHKConfigurator alloc] init];
     [SHKConfiguration sharedInstanceWithConfigurator:configurator];
+
+Also include the header above
+
+    #import "SHKConfiguration.h"
