@@ -162,6 +162,7 @@ You just need to tell ShareKit when to retry these offline items. A good time to
 Step 7: Implement Single Sign On (SSO) for Facebook
 ---------------------------------------------------
 
+**Facebook sharing will not work without this!**
 For [SSO](http://developers.facebook.com/docs/guides/mobile/ios_sso/) to work you must implement some methods in your app's AppDelegate.m file. First add headers
 
     #import "SHKConfiguration.h"
