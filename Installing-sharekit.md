@@ -35,16 +35,15 @@ Drag the ShareKit project file (ShareKit.xcodeproj) from Finder into your projec
 Now make small adjustments in your project's app target:
 
 1. add ShareKit's targets as depenedencies to your project's build phase: your project's app target - build phases - target dependencies add 2 new targets from ShareKit subproject: "Static Library" and "Resource Bundle" **_For XCode 4.5 if you do not see ShareKit's targets when adding depenedencies, quit and re-launch XCode._**
-
 ![add ShareKit's targets](http://www.cocoaminers.com/files/ShareKitInstall2.1.jpg)
 
-2. add ShareKit's "libShareKit.a" to your project's Link Binary With Libraries build phase
+1. add ShareKit's "libShareKit.a" to your project's Link Binary With Libraries build phase
 ![add ShareKit lib](http://www.cocoaminers.com/files/ShareKitInstall2.2.jpg)
 
-3. add ShareKit's "Resource Bundle" to your project's Copy Bundle Resources build phase: expand shareKit subproject - expand products - move "ShareKit.bundle" to Copy Bundle Resources build phase in your project's target
+1. add ShareKit's "Resource Bundle" to your project's Copy Bundle Resources build phase: expand shareKit subproject - expand products - move "ShareKit.bundle" to Copy Bundle Resources build phase in your project's target
 ![add ShareKit resource bundle](http://www.cocoaminers.com/files/ShareKitInstall2.3.jpg)
 
-4. change your project's app target build settings:
+1. change your project's app target build settings:
 
   - _User header search paths_: set it RECURSIVELY to the directory where you put submodules in. If you followed our install wiki, it should be Submodules/ . Two asterisks are a sign, that you have checked Recursive option.
 ![user header search path](http://www.cocoaminers.com/files/ShareKitInstall2.4.1.jpg)
