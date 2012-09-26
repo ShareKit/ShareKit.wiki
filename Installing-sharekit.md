@@ -81,6 +81,8 @@ You may not have the submodules installed correctly. Compare the contents of Sha
 ### Issue: "'OAuthConsumer/OAToken.h' file not found" (or similar)
 If, up until now, you have been using a library that is already part of ShareKit (e.g., SBJSON, facebook-ios-sdk, Twitter+OAuth, et. al), you may need to remove references to those libraries. Don't forget to double check your Framework, Header, Library, and User Header Search Paths and remove any older, still-lingering references as well. (In your _project_ and/or _target_ settings, under "Build Settings", search for "Search Paths".)
 
+The other way to solve this is to remove these libraries from ShareKit - see [granular install](https://github.com/ShareKit/ShareKit/wiki/Granular-install). Granular install can also help you to prevent compiling sharers, which you do not use.
+
 Step 4: Configuration
 ---------------------
 
