@@ -29,7 +29,7 @@ Step 2: Add ShareKit to your project
 
 Open your app's project in Xcode. Make sure, that ShareKit project itself **is NOT opened** in xCode.
 
-Drag the ShareKit project file (ShareKit.xcodeproj) from Finder into your project navigator in xCode.
+Drag the ShareKit project file (ShareKit.xcodeproj) from Finder into your project navigator in xCode. Make sure it is a sub-item of your main project, sitting **underneath** your main project, not next to it.
 ![drag ShareKit project file](http://www.cocoaminers.com/files/ShareKitInstall2.jpg)
 
 Now make small adjustments in your project's app target:
