@@ -1,6 +1,6 @@
 Step 0: Prerequisites
 ---------------------
-You'll need newest ios sdk (5.1) and run ShareKit on devices with iOS 4.x and newer.
+You'll need newest ios sdk and run ShareKit on devices with iOS 4.x and newer.
 
 
 Step 1: Get ShareKit files (as Git submodule)
@@ -63,7 +63,8 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * Twitter.framework (it is new in iOS 5, so if you deploy to older versions of iOS, mark it optional)
 * **CoreFoundation.framework (mark it optional, it is a workaround for [issue #394](https://github.com/ShareKit/ShareKit/pull/394))**
 * if you plan to use **print sharer**, and have **deployment target < iOS 4.2** you have to mark **UIKit.framework optional** too, unfortunately.
-* AdSupport.framework (for Facebook)
+* AdSupport.framework (optional, new in ios6), Accounts.framework (optional, new in ios5), libsqlite3.dylib (for Facebook)
+* Social.framework (optional, new in ios6) for all services natively supported in iOS (currently Facebook, Twitter, SinaWeibo)
 
 If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
 
