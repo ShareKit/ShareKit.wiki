@@ -11,7 +11,8 @@ and download newest version of ShareKit:
 
 It can happen, that also ShareKit is using newer version of its submodules, or some new are added. Make sure you download them too(*):
 
-    git submodule init    
+    git submodule init  
+    git submodule sync
     git submodule update
 
 Now you should tell your project, that ShareKit has been updated. Go to back your project root:
