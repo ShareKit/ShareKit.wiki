@@ -1,6 +1,7 @@
 The new service should inherit as much functionality as possible from ShareKit's base classes. This is crucial for maintainability of the ShareKit:
 
 *  **SHKOAuthSharer** for services using OAuth for authentication
+* **SHKiOSSharer** for services using builtin iOS social.framework, such as Twitter, Facebook, SinaWeibo
 * **SHKSharer** for all other services
 
 For creating a new service, please carefully follow the steps in original [developer's guidelines](http://getsharekit.com/add/). There is a lot of useful and still valid info - **especially the templates with amazing comments, which can guide you easily through the implementation process**. Here is a couple of further advices, which are specific to ShareKit 2.0:
@@ -14,3 +15,7 @@ For creating a new service, please carefully follow the steps in original [devel
 * The place to add app's API keys is primarily `DefaultSHKConfigurator.m` . Old `Config.h` way of configuring ShareKit is deprecated. Please add API keys for ShareKit demo app - this will greatly simplify maintenance of ShareKit.
 
 * For better understanding of ShareKit flow there are ShareKit's flowcharts in the [downloads](https://github.com/ShareKit/ShareKit/downloads) section. Pay attention to blue objects, everything else should be handled by the ShareKit framework.
+
+* ShareKit is now subproject, and each sharer has its own target. Do not forget to:
+ - create a new target for your sharer (you can copy any existing adjust). 
+ - add your new target to convenience libShareKit (Static Library) target. For more info see [granular install](https://github.com/ShareKit/ShareKit/wiki/Granular-install), or the demo project.
