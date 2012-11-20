@@ -13,6 +13,6 @@ The other way is to add granular targets. Just repeat [instructions 1. and 2. fr
 
 For granular use there are **mandatory "Static Library Core" + "OAuth", "SSKeyChain", "JSONKit", "Reachability"** targets. Of course if you already implemented e.g. "JSONKit", you do not have to do it again, you just do not add "JSONKit" into target dependencies and you can use what you already have in project.
 
-Now the framework is set, and you only need to add which sharers you need. For an example, if you want only Facebook and Delicious, you add **optional targets: "Delicious", "Facebook" and "Facebook SDK"**
+Now the framework is set, and you only need to add which sharers you need. For an example, if you want only Evernote and Delicious, you add **optional targets: "Delicious", "Evernote" and "Evernote SDK"**. Sharers which have own SDK have it in separate target, so that you might use different version of their sdk. The only exception to this is Facebook, which has sdk included in "Facebook" target.
 
 I believe this way we combine the flexibility of adding ShareKit files manually (the old approach) and still enjoy benefits of subproject (the biggest one is flawless update, even if many things change in ShareKit's codebase).
