@@ -171,27 +171,38 @@ For [SSO](http://developers.facebook.com/docs/guides/mobile/ios_sso/) to work yo
     #import "SHKConfiguration.h"
     #import "SHKFacebook.h"
 
-and then add these methods
+and then add (or change, if already exist) these methods
+```objective-c
+- (void)applicationDidBecomeActive:(UIApplication *)application
+{
+    [SHKFacebook handleDidBecomeActive];
+}
 
-    - (BOOL)handleOpenURL:(NSURL*)url
-    {
-      NSString* scheme = [url scheme];
-      NSString* prefix = [NSString stringWithFormat:@"fb%@", SHKCONFIG(facebookAppId)];
-      if ([scheme hasPrefix:prefix])
-      return [SHKFacebook handleOpenURL:url];
-      return YES;
-    }
+- (void)applicationWillTerminate:(UIApplication *)application 
+{
+    // Save data if appropriate
+    [SHKFacebook handleWillTerminate];
+}
 
-    - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation 
-    {
-      return [self handleOpenURL:url];
-    }
+- (BOOL)handleOpenURL:(NSURL*)url
+{
+    NSString* scheme = [url scheme];
+    NSString* prefix = [NSString stringWithFormat:@"fb%@", SHKCONFIG(facebookAppId)];
+    if ([scheme hasPrefix:prefix])
+        return [SHKFacebook handleOpenURL:url];
+    return YES;
+}
 
-    - (BOOL)application:(UIApplication *)application handleOpenURL:(NSURL *)url 
-    {
-      return [self handleOpenURL:url];  
-    }
+- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation 
+{
+    return [self handleOpenURL:url];
+}
 
+- (BOOL)application:(UIApplication *)application handleOpenURL:(NSURL *)url 
+{
+    return [self handleOpenURL:url];  
+}
+```
 Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the key "URL types" (don't forget to replace [AppId] by your actual app id):
 
 
