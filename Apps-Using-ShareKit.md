@@ -4,7 +4,7 @@
 2. [foodgawker](http://itunes.apple.com/us/app/foodgawker/id428828418?mt=8) - Why keyword search for recipes? Let your eyes discover what you want by browsing tens of thousands of beautifully photographed food images.
 3. [Countdown Me](http://itunes.apple.com/us/app/countdown-me/id400459849?mt=8) - Beautiuseful way to track remaining days and count down to Calendar events right on your home screen — see remaining days without opening the app
 4. [The Moron Quiz](http://itunes.apple.com/us/app/the-moron-quiz/id412539501?ls=1&mt=8) - fun and clever quiz to test your smarts!
-5. [Irekia](http://itunes.apple.com/es/app/irekia/id383327242?mt=8) - Follow the activity of the Basque Government through news, pictures, and videos.
+5. [Irekia](http://itunes.apple.com/es/app/irekia/id383327242?mt=8) - Follow the activity of the Basque Government through news, pictures, and videos. Some versions of the app have [been released as open source](http://gradha.github.com/OpenIrekia-iOS/).
 6. [Downcast](http://www.downcastapp.com) - A very cool podcatcher for iOS
 7. [WhoNews](http://www.who-news.com) - For the very latest Doctor Who News on iOS
 8. [Love cards](http://itunes.apple.com/us/app/love-card-create-cute-fun/id499027768?ls=1&mt=8) - Send cute personalized love cards directly to your loved ones from your iPhone or iPad.
