@@ -48,7 +48,7 @@ A: YES. You can create your own subclass of SHKActionSheet, and override
 
 - (void)changeItemForService:(NSString *)sharer
 {
-    if ([sharer isEqualToString:@"Facebook]) {
+    if ([sharer isEqualToString:@"Facebook"]) {
         self.item.text = @"whatever";
     }
 }
