@@ -64,8 +64,8 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * Twitter.framework (it is new in iOS 5, so if you deploy to older versions of iOS, mark it optional)
 * **CoreFoundation.framework (mark it optional, it is a workaround for [issue #394](https://github.com/ShareKit/ShareKit/pull/394))**
 * if you plan to use **print sharer**, and have **deployment target < iOS 4.2** you have to mark **UIKit.framework optional** too, unfortunately.
-* AdSupport.framework (optional, new in ios6), Accounts.framework (optional, new in ios5), libsqlite3.dylib (for Facebook)
-* Social.framework (optional, new in ios6) for all services natively supported in iOS (currently Facebook, Twitter, SinaWeibo)
+* AdSupport.framework (mark as optional, new in ios6), Accounts.framework (mark as optional, new in ios5), libsqlite3.dylib (mark as optional, for Facebook)
+* Social.framework (mark as optional, new in ios6) for all services natively supported in iOS (currently Facebook, Twitter, SinaWeibo)
 
 If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
 
@@ -77,6 +77,9 @@ Step 3: Smoke Test
 ---------------------
 
 Build your project. If it won't build, try these troubleshooting steps.
+
+### Issue: "Undefined symbols for architecture armv7"
+You probably forgot to add one of the frameworks listed above.  For example, if you added Social.framework then you also need libsqlite3.dylib, Accounts.framework and AdSupport.framework as well.  Do **NOT** try to solve this problem by removing the compiler linker flags since you are just setting yourself up for issues later on.
 
 ### Issue: "error: no such file or directory:"
 You may not have the submodules installed correctly. Compare the contents of ShareKit/Submodules with the list in ShareKit/.gitmodules. If the submodules _aren't_ installed, you may have to go back and _very carefully_ follow the instructions in Step 1.
