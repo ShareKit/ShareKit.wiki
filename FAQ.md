@@ -35,43 +35,28 @@ It is super-easy now:
 3. You can hide "more..." button in configurator. The setting is ```- (NSNumber*)showActionSheetMoreButton```
 4. You can disable favourites reordering in configurator. Normally last used sharer is on the top in ShareKit's action sheet. The setting is ```- (NSNumber*)autoOrderFavoriteSharers```
 
-**Q: Is it possible to make the shared item text or other properties slightly different for each sharer service?**
+**Q: Is it possible to make the shared item text or other properties different for each sharer service?**
 
-A: YES. You can create your own subclass of SHKActionSheet, and override
+A: YES. Declare the class you call ShareKit from as ```<SHKShareItemDelegate>``` and implement delegate method like this:
+
 ```objective-c
-- (void)dismissWithClickedButtonIndex:(NSInteger)buttonIndex animated:(BOOL)animate
-{
-    NSString *sharersName = [actionSheet buttonTitleAtIndex:buttonIndex];    
-    [self changeItemForService:sharersName];
-    [super dismissWithClickedButtonIndex:buttonIndex animated:animated];  
-}
-
-- (void)changeItemForService:(NSString *)sharer
-{
-    if ([sharer isEqualToString:@"Facebook"]) {
-        self.item.text = @"whatever";
+-(BOOL) aboutToShareItem:(SHKItem*)item withSharer:(SHKSharer*)sharer {
+    
+    if ([sharer isKindOfClass:[SHKMail class]]) {
+        item.text = @"This text will be shared if user chooses Email";
     }
+    return YES;
 }
 ```
 
-AND if you use "More..." button you should use subclass SHKShareMenu too, and analogically override
+Than set your class as a shareDelegate for SHKActionSheet:
+```objective-c
+SHKItem *item = [SHKItem text:@"Text to share"];
+SHKActionSheet *actionSheet = [SHKActionSheet actionSheetForItem:item];
+actionSheet.shareDelegate = self;
+```
 
-```
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-
-    NSDictionary *rowData = [self rowDataAtIndexPath:indexPath];
-    if ([[rowData objectForKey:@"name"] isEqualToString:@"Twitter"]) {
-        self.item.text = @"whatever";
-    }
-    [super tableView:tableView didSelectRowAtIndexPath:indexPath];
-}
-```
-if you do this, you should override
-```
-- (Class)SHKActionSheetSubclass;
-- (Class)SHKShareMenuSubclass;
-```
-methods in your configurator and return names of your custom subclasses.
+Look at ```SHKShareItemDelegate.h``` for more info.
 
 **Q: How can I contribute to the project?**
 
