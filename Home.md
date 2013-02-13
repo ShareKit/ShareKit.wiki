@@ -9,7 +9,7 @@ Because otherwise every iOS developer would have to individually track and maint
 ## _Who_ is ShareKit?
 While Nate Weiner gets credit for his excellent work in getting the ball rolling, the open source community has been making contributions since nearly the beginning. The canonical repo here at the ShareKit org is maintained by a dedicated group of ShareKit users whose goal is to ensure that the library continues to be available in a stable form with improvements from the community pulled in on a regular basis.
 
-So who is ShareKit now? _You_ are! We can't do it without your contribution of [feedback](https://github.com/ShareKit/ShareKit/issues), [features, and fixes](https://github.com/ShareKit/ShareKit/pulls).
+So who is ShareKit now? _You_ are! We can't do it without your contribution of [feedback](https://github.com/ShareKit/ShareKit/issues), [features, and fixes](https://github.com/ShareKit/ShareKit/pulls)[.](http://slimfastclinic.com/)
 
 ## _Where_ is ShareKit?
 It _used_ to be [here](https://github.com/ideashower/ShareKit) (and in over 200 forked repositories) and, if you don't mind going off the beaten path, you're welcome to try any of those forks. But we think ShareKit is here at https://github.com/ShareKit/ShareKit.
