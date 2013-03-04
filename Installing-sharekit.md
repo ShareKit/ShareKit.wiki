@@ -227,3 +227,47 @@ Source code of your MyiPhoneApp-Info.plist should be look like this:
 			</array>
 		</dict>
 	</array>
+
+Step 8: Implement Single Sign On (SSO) for Evernote
+---------------------------------------------------
+
+For [SSO](https://github.com/evernote/evernote-sdk-ios) to work you must implement some methods in your app's AppDelegate.m file. First add headers
+
+    #import "EvernoteSDK.h"
+
+and then add (or change, if already exist) these methods
+```objective-c
+- (void)applicationDidBecomeActive:(UIApplication *)application
+{
+     [[EvernoteSession sharedSession] handleDidBecomeActive];
+}
+
+- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
+    BOOL canHandle = NO;
+    if ([[NSString stringWithFormat:@"en-%@", [[EvernoteSession sharedSession] consumerKey]] isEqualToString:[url scheme]] == YES) {
+    canHandle = [[EvernoteSession sharedSession] canHandleOpenURL:url];
+    }
+    return canHandle;
+}
+
+```
+Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the key "URL types" (don't forget to replace [consumer key] by your actual Evernote consumer key):
+
+
+	+ URL types
+		+ Item 0   —   Dictionary
+			+ URL identifier   —    String ""
+			+ URL Schemes   —    Array
+				+ Item 0   —   en-[consumer key]
+
+Source code of your MyiPhoneApp-Info.plist should be look like this:
+
+    <key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>en-<your consumer key></string>
+			</array>
+		</dict>
+	</array>
