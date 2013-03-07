@@ -164,3 +164,9 @@ Yes. Some sharers is auto-share disabled by default. The easiest way to enable a
 **Q: Is there a flowchart of ShareKit's workflow?**
 
 Yes. You can find them in [downloads](https://github.com/ShareKit/ShareKit/downloads) section. They are of high level, some details are simplified in order to get an overall picture how SHK works. White objects are a functionality of base sharer classes (`SHKSharer` and `SHKOAuthSharer`. Blue objects are the responsibility of specific sharer subclasses. Yellow are settings from `DefaultSHKConfigurator`.
+
+**Q: How should ShareKit be credited?**
+
+ShareKit 2 is based on skelet put together by [Nate Weiner](www.ideashower.com). After few months it got abandoned - last commit was in 11.2010. This was a problem, as services frequently change API's and many bugs were showing up. The result was numerous forks, none of which was perfect. Few people decided to merge the best of them (08.2011) and this is a base for ShareKit 2.
+
+Original ShareKit is MIT licenced, its [licence](http://www.getsharekit.com/license) is valid for ShareKit 2  too. If you want to write some credit, plase do not forget to add link to [ShareKit 2](https://www.github.com/sharekit/sharekit).
