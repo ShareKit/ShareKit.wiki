@@ -1,6 +1,6 @@
 Step 0: Prerequisites
 ---------------------
-You'll need newest ios sdk and run ShareKit on devices with iOS 4.x and newer.
+You'll need newest ios sdk and run ShareKit on devices with iOS 5.x and newer.
 
 
 Step 1: Get ShareKit files (as Git submodule)
