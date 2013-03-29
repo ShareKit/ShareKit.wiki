@@ -113,10 +113,9 @@ This icon has become the standard for sharing amongst iOS apps.
 
 An example may look like:
 
-    [[UIBarButtonItem alloc]
-     initWithBarButtonSystemItem:UIBarButtonSystemItemAction
-     target:self
-     action:@selector(share)]
+```objective-c
+[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAction target:self action:@selector(share)];
+```
 
 **Handling the Button Action**
 
@@ -129,7 +128,7 @@ A user's entry point into ShareKit is an actionsheet. This actionsheet displays 
 
 The actionsheet will only display services that can respond to the item you want to share. So the first step is to create an object (SHKItem) that describes what you want to share (a url, image, text, or file). With that item, you create an actionsheet and display it to the user.
 Here are the 3 steps together. In this example we'll share a URL:
-
+```objective-c
     - (void)myButtonHandlerAction
     {
       // Create the item to share (in this example, a url)
@@ -146,7 +145,7 @@ Here are the 3 steps together. In this example we'll share a URL:
       // Display the action sheet
       [actionSheet showFromToolbar:navigationController.toolbar];
     }
-
+```
 
 _That's it! ShareKit will take over from there and handle everything else. This includes logging the user in to their selected service, allowing them to edit the share item, displaying activity indicators, and even sharing offline._
 
@@ -165,20 +164,25 @@ You just need to tell ShareKit when to retry these offline items. A good time to
 
     [SHK flushOfflineQueue];
 
-Step 7: Implement Single Sign On (SSO) for Facebook
----------------------------------------------------
+Step 7: Implement callback URL schemes
+--------------------------------------
 
-**Facebook sharing will not work without this!**
-For [SSO](http://developers.facebook.com/docs/guides/mobile/ios_sso/) to work you must implement some methods in your app's AppDelegate.m file. First add headers
+Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernote) during share - either for authorisation (Single Sign On) or for presenting share dialogue. Here you configure your app to be able to handle callback. If you do not use any of these sharers, you can omit corresponding lines. In your AppDelegate.m file:
 
-    #import "SHKConfiguration.h"
-    #import "SHKFacebook.h"
+1. add headers:
+```objective-c
+#import "SHKDropbox.h"
+#import "SHKGooglePlus.h"
+#import "SHKFacebook.h"
+#import "EvernoteSDK.h"
+```
 
-and then add (or change, if already exist) these methods
+1. add (or change, if already exist) these methods:
 ```objective-c
 - (void)applicationDidBecomeActive:(UIApplication *)application
 {
     [SHKFacebook handleDidBecomeActive];
+    [[EvernoteSession sharedSession] handleDidBecomeActive];
 }
 
 - (void)applicationWillTerminate:(UIApplication *)application 
@@ -187,86 +191,67 @@ and then add (or change, if already exist) these methods
     [SHKFacebook handleWillTerminate];
 }
 
-- (BOOL)handleOpenURL:(NSURL*)url
+- (BOOL)application:(UIApplication *)application 
+            openURL:(NSURL *)url
+  sourceApplication:(NSString *)sourceApplication
+         annotation:(id)annotation
 {
     NSString* scheme = [url scheme];
-    NSString* prefix = [NSString stringWithFormat:@"fb%@", SHKCONFIG(facebookAppId)];
-    if ([scheme hasPrefix:prefix])
+    
+    if ([scheme hasPrefix:[NSString stringWithFormat:@"fb%@", SHKCONFIG(facebookAppId)]]) {
         return [SHKFacebook handleOpenURL:url];
+    } else if ([scheme isEqualToString:@"com.yourcompany.sharekitdemo"]) {
+        return [SHKGooglePlus handleURL:url sourceApplication:sourceApplication annotation:annotation];
+    } else if ([scheme hasPrefix:[NSString stringWithFormat:@"db-%@", SHKCONFIG(dropboxAppKey)]]) {
+        return [SHKDropbox handleOpenURL:url];
+    } else if ([[NSString stringWithFormat:@"en-%@", [[EvernoteSession sharedSession] consumerKey]] isEqualToString:[url scheme]]) {
+        return [[EvernoteSession sharedSession] canHandleOpenURL:url];
+    }
+    
     return YES;
 }
-
-- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation 
-{
-    return [self handleOpenURL:url];
-}
-
-- (BOOL)application:(UIApplication *)application handleOpenURL:(NSURL *)url 
-{
-    return [self handleOpenURL:url];  
-}
 ```
-Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the key "URL types" (don't forget to replace [AppId] by your actual app id):
 
-
-	+ URL types
-		+ Item 0   —   Dictionary
-			+ URL identifier   —    String ""
-			+ URL Schemes   —    Array
-				+ Item 0   —   fb[AppId]
-
-Source code of your MyiPhoneApp-Info.plist should be look like this:
-
-    <key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>fbYOUR_APP_ID</string>
-			</array>
-		</dict>
-	</array>
-
-Step 8: Implement Single Sign On (SSO) for Evernote
----------------------------------------------------
-
-For [SSO](https://github.com/evernote/evernote-sdk-ios) to work you must implement some methods in your app's AppDelegate.m file. First add headers
-
-    #import "EvernoteSDK.h"
-
-and then add (or change, if already exist) these methods
+3. Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the key "URL types" (don't forget to replace [....] by your actual app id's or settings):
 ```objective-c
-- (void)applicationDidBecomeActive:(UIApplication *)application
-{
-     [[EvernoteSession sharedSession] handleDidBecomeActive];
-}
-
-- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
-    BOOL canHandle = NO;
-    if ([[NSString stringWithFormat:@"en-%@", [[EvernoteSession sharedSession] consumerKey]] isEqualToString:[url scheme]] == YES) {
-    canHandle = [[EvernoteSession sharedSession] canHandleOpenURL:url];
-    }
-    return canHandle;
-}
-
-```
-Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the key "URL types" (don't forget to replace [consumer key] by your actual Evernote consumer key):
-
-
-	+ URL types
-		+ Item 0   —   Dictionary
-			+ URL identifier   —    String ""
-			+ URL Schemes   —    Array
-				+ Item 0   —   en-[consumer key]
-
-Source code of your MyiPhoneApp-Info.plist should be look like this:
-
-    <key>CFBundleURLTypes</key>
+<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Evernote</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>en-<your consumer key></string>
+				<string>en-[consumer key]</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Facebook</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb[AppId]</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Google Plus</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>[com.yourcompany.whatever]</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Dropbox</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>db-[dropboxAppKey]</string>
 			</array>
 		</dict>
 	</array>
+```
+
+some more info:
+
+* [Facebook SSO](http://developers.facebook.com/docs/guides/mobile/ios_sso/)
+* [Evernote SSO](https://github.com/evernote/evernote-sdk-ios)
