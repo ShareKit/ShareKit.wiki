@@ -62,10 +62,9 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * CFNetwork.framework (for Flickr)
 * CoreLocation.framework (for Foursquare)
 * Twitter.framework (it is new in iOS 5, so if you deploy to older versions of iOS, mark it optional)
-* **CoreFoundation.framework (mark it optional, it is a workaround for [issue #394](https://github.com/ShareKit/ShareKit/pull/394))**
-* if you plan to use **print sharer**, and have **deployment target < iOS 4.2** you have to mark **UIKit.framework optional** too, unfortunately.
 * AdSupport.framework (mark as optional, new in ios6), Accounts.framework (mark as optional, new in ios5), libsqlite3.dylib (mark as optional, for Facebook)
 * Social.framework (mark as optional, new in ios6) for all services natively supported in iOS (currently Facebook, Twitter, SinaWeibo)
+* StoreKit.framework for Evernote (mark as optional, new in iOS6)
 
 If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
 
