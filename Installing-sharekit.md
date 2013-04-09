@@ -59,6 +59,8 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * SystemConfiguration.framework
 * Security.framework
 * MessageUI.framework
+* MobileCoreService.framework
+* AVFoundation.framework
 * CFNetwork.framework (for Flickr)
 * CoreLocation.framework (for Foursquare)
 * Twitter.framework (it is new in iOS 5, so if you deploy to older versions of iOS, mark it optional)
