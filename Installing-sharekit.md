@@ -60,6 +60,7 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * Security.framework
 * MessageUI.framework
 * MobileCoreService.framework
+* CoreMedia.framework
 * AVFoundation.framework
 * CFNetwork.framework (for Flickr)
 * CoreLocation.framework (for Foursquare)
