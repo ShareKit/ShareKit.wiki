@@ -161,7 +161,7 @@ Yes. Some sharers is auto-share disabled by default. The easiest way to enable a
 @end
 ```
 
-The compiler launch a warning with this change and this is the answer > http://stackoverflow.com/a/13389178/931451
+The compiler launch a warning with this change and this is the answer > http://stackoverflow.com/a/13389178/931451 Please, put the correct answer.
 
 **Q: Is there a flowchart of ShareKit's workflow?**
 
