@@ -72,6 +72,10 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 
 If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
 
+**Add resources**
+
+Some 3rd party SDK's come with resources (nibs, graphics..). Due to the static lib nature of ShareKit you have to add them manually to your project. Drag the "Resources - ShareKit Library" group from ShareKit.xcodeproj to your project. ![add resources](http://www.cocoaminers.com/files/ShareKitInstall2.resources.jpg) 
+
 **Base SDK and Deployment Targets**
 
 If you aren't already, you'll want to make sure your base SDK is set to Latest iOS. You can still support older versions (back to 5.*) by setting your deployment target.
