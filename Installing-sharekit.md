@@ -73,7 +73,7 @@ If you are missing any frameworks, go to your app target - Build Phases - Link B
 
 **Base SDK and Deployment Targets**
 
-If you aren't already, you'll want to make sure your base SDK is set to Latest iOS. You can still support older versions (back to 4.*) by setting your deployment target.
+If you aren't already, you'll want to make sure your base SDK is set to Latest iOS. You can still support older versions (back to 5.*) by setting your deployment target.
 
 Step 3: Smoke Test
 ---------------------
