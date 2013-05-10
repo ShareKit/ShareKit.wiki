@@ -175,7 +175,7 @@ You just need to tell ShareKit when to retry these offline items. A good time to
 Step 7: Implement callback URL schemes
 --------------------------------------
 
-Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernote) during share - either for authorisation (Single Sign On) or for presenting share dialogue. Here you configure your app to be able to handle callback. If you do not use any of these sharers, you can omit corresponding lines. In your AppDelegate.m file:
+Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernote, Buffer) during share - either for authorisation (Single Sign On) or for presenting share dialogue. Here you configure your app to be able to handle callback. If you do not use any of these sharers, you can omit corresponding lines. In your AppDelegate.m file:
 
 1. add headers:
 ```objective-c
@@ -183,6 +183,7 @@ Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernot
 #import "SHKGooglePlus.h"
 #import "SHKFacebook.h"
 #import "EvernoteSDK.h"
+#import "SHKBuffer.h"
 ```
 
 1. add (or change, if already exist) these methods:
@@ -214,8 +215,10 @@ Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernot
         return [SHKDropbox handleOpenURL:url];
     } else if ([[NSString stringWithFormat:@"en-%@", [[EvernoteSession sharedSession] consumerKey]] isEqualToString:[url scheme]]) {
         return [[EvernoteSession sharedSession] canHandleOpenURL:url];
+    } else if ([scheme hasPrefix:[NSString stringWithFormat:@"buffer%@", SHKCONFIG(bufferClientID)]]) {
+        return [SHKBuffer handleOpenURL:url];
     }
-    
+
     return YES;
 }
 ```
@@ -254,6 +257,14 @@ Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernot
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>db-[dropboxAppKey]</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Buffer</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>buffer[bufferClientID]</string>
 			</array>
 		</dict>
 	</array>
