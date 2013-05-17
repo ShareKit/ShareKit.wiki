@@ -72,8 +72,6 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 
 If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
 
-* BufferSDK.embeddedframework for Buffer. You can find it in ShareKit subproject, classes/sharers/services/buffer/bufferSDK. Drag it to your project.
-
 **Add resources**
 
 Some 3rd party SDK's come with resources (nibs, graphics..). Due to the static lib nature of ShareKit you have to add them manually to your project. Drag the "Resources - ShareKit Library" group from ShareKit.xcodeproj to your project. ![add resources](http://www.cocoaminers.com/files/ShareKitInstall2.resources.jpg) 
@@ -186,6 +184,7 @@ Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernot
 #import "SHKFacebook.h"
 #import "EvernoteSDK.h"
 #import "SHKBuffer.h"
+#import "PocketAPI.h"
 ```
 
 1. add (or change, if already exist) these methods:
@@ -219,6 +218,8 @@ Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernot
         return [[EvernoteSession sharedSession] canHandleOpenURL:url];
     } else if ([scheme hasPrefix:[NSString stringWithFormat:@"buffer%@", SHKCONFIG(bufferClientID)]]) {
         return [SHKBuffer handleOpenURL:url];
+    } else if ([scheme hasPrefix:[NSString stringWithFormat:@"pocketapp%@", pocketPrefixKeyPart]]) {
+        return [[PocketAPI sharedAPI] handleOpenURL:url];
     }
 
     return YES;
