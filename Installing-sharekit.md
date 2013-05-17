@@ -175,7 +175,7 @@ You just need to tell ShareKit when to retry these offline items. A good time to
 Step 7: Implement callback URL schemes
 --------------------------------------
 
-Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernote, Buffer) during share - either for authorisation (Single Sign On) or for presenting share dialogue. Here you configure your app to be able to handle callback. If you do not use any of these sharers, you can omit corresponding lines. In your AppDelegate.m file:
+Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernote, Buffer, Pocket) during share - either for authorisation (Single Sign On) or for presenting share dialogue. Here you configure your app to be able to handle callback. If you do not use any of these sharers, you can omit corresponding lines. In your AppDelegate.m file:
 
 1. add headers:
 ```objective-c
