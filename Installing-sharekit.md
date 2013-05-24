@@ -1,9 +1,13 @@
-Step 0: Prerequisites
+Prerequisites
 ---------------------
-You'll need newest ios sdk and run ShareKit on devices with iOS 5.x and newer.
+You'll need newest iOS SDK, and ShareKit supports iOS 5 devices and above.
 
+Installation via Cocoapods
+If you're new to Cocoapods [watch this](http://nsscreencast.com/episodes/5-cocoapods). To add ShareKit to your app, add `pod "ShareKit"` to your Podfile, and jump to [Step 4](#step-4-configuration). If you only want to add specific libraries, like Facebook you can use `pod "ShareKit/Facebook"` and repeat that for each library.
 
-Step 1: Get ShareKit files (as Git submodule)
+Installation via Git submodule
+
+Step 1: Get ShareKit files ()
 ----------------
 
 _Info for people, who do not use git yet: The process of getting ShareKit files is very simple and quick, if your project is a Git repo. If it is not, you can create one easily in terminal app entering `git init` in the root of your project directory. If you decide not to use git, you will have to download all ShareKit files + separately download each submodule, and put the files in corresponding subdirectory of ShareKit/Submodules._
