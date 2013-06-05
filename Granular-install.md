@@ -7,7 +7,7 @@ How does it work:
 
 There is "Static Library" target in ShareKit's project file, which you can add to your project. This is thoroughly explained in [installation guide](https://github.com/ShareKit/ShareKit/wiki/Installing-sharekit). Static library target contains all the ShareKit's code together, so you have to build it all, even if you do not want to use all sharers.
 
-The other way is to add granular targets. Just repeat [instructions 1. and 2. from step 2](https://github.com/ShareKit/ShareKit/wiki/Installing-sharekit) and add only parts of sharekit you wish to use. Instead of adding one huge "Static Library", you just pick which you want and you do not have to change original ShareKit's project file.
+The other way is to add granular targets. Just repeat [instructions 1., 2. and 3. from step 2](https://github.com/ShareKit/ShareKit/wiki/Installing-sharekit) but adding only parts of sharekit you wish to use. Instead of adding one huge "Static Library", you just pick which you want and you do not have to change original ShareKit's project file. The "ShareKit.bundle" (instruction 3) is not optional and must be added anyway.
 
 **For general and straightforward use it is still recommended to use global "Static Library".**
 
