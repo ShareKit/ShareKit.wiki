@@ -7,7 +7,14 @@ Installation via Cocoapods*
 
 If you're new to Cocoapods [watch this](http://nsscreencast.com/episodes/5-cocoapods). To add ShareKit to your app, add `pod "ShareKit"` to your Podfile, and jump to [Step 4](#step-4-configuration). If you only want to add specific libraries, like Facebook you can use `pod "ShareKit/Facebook"` and repeat that for each library.
 
-*cocoapods support is experimental yet, and might now work in all use cases. If you experience problems, please install via Git submodule
+Override isUsingCocoaPods method in your configurator subclass to return YES:
+```objective-c
+- (NSNumber *)isUsingCocoaPods {
+    return [NSNumber numberWithBool:YES];
+}
+```
+
+*cocoapods support is still experimental, and might not work in all use cases. If you experience problems, open an issue and install via Git submodule
 
 Installation via Git submodule
 ----------------
