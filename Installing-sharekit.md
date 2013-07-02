@@ -124,7 +124,7 @@ Step 5: Calling ShareKit
 
 In any class where you call ShareKit, you'll need to include the ShareKit header at the top. At the top of your class you'll probably see other imports already. Add ShareKit to the list:
 
-    #import "SHK.h"
+    #import "ShareKit.h"
 
 **Add a Share Button**
 
