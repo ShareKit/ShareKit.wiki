@@ -68,7 +68,7 @@ Now make small adjustments in your project's app target:
   - _Other Linker Flags_: -ObjC -all_load
 ![other linker flags](http://www.cocoaminers.com/files/ShareKitInstall2.4.2.jpg) 
 
-**Add Frameworks**
+**Add Apple Frameworks**
 
 Expand the 'Frameworks' group in your project's file list. Make sure you have the following frameworks:
 
@@ -87,6 +87,10 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * QuartzCore.framework for Dropbox
 
 If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
+
+**Add 3rd Party Frameworks**
+
+Open ShareKit/Frameworks in finder and drag all frameworks to the frameworks group in your project navigator. Make sure that "Copy items into destination group's folder (if needed)" is NOT checked + select your app's target in "add to targets" section so that it is linked with your app. In case you do [granular install](https://github.com/ShareKit/ShareKit/wiki/Granular-install), drag only frameworks you need.
 
 **Add resources**
 
