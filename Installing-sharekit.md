@@ -83,7 +83,7 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * Twitter.framework (it is new in iOS 5, so if you deploy to older versions of iOS, mark it optional)
 * AdSupport.framework (mark as optional, new in ios6), Accounts.framework (mark as optional, new in ios5), libsqlite3.dylib (mark as optional, for Facebook)
 * Social.framework (mark as optional, new in ios6) for all services natively supported in iOS (currently Facebook, Twitter, SinaWeibo)
-* StoreKit.framework for Evernote (mark as optional, new in iOS6)
+* StoreKit.framework (mark as optional, new in iOS6), libxml2.dylib for Evernote
 * QuartzCore.framework for Dropbox
 
 If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
