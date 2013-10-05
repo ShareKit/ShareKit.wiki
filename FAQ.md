@@ -131,7 +131,7 @@ or some sharers (Tumblr, Google reader) use email as username:
 
 **Q: How can I enable thorough debug console output for ShareKit?**
 
-Uncomment line 33 in `DefaultSHKConfigurator.h`
+Uncomment line 18 in `Debug.h`
 
 **Q: Can I enable auto–share for certain services?**
 
