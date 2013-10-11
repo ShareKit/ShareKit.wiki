@@ -2,21 +2,14 @@ Prerequisites
 ---------------------
 You'll need newest iOS SDK, and ShareKit supports iOS 5 devices and above.
 
-Installation via Cocoapods*
+Installation via Cocoapods
 ----------------
 
 If you're new to Cocoapods [watch this](http://nsscreencast.com/episodes/5-cocoapods). To add ShareKit to your app, add `pod "ShareKit"` to your Podfile, and jump to [Step 4](#step-4-configuration). If you only want to add specific libraries, like Facebook you can use `pod "ShareKit/Facebook"` and repeat that for each library.
 
-Override isUsingCocoaPods method in your configurator subclass to return YES:
-```objective-c
-- (NSNumber *)isUsingCocoaPods {
-    return [NSNumber numberWithBool:YES];
-}
-```
+This method is much easier than the subproject way (steps 1-3) and is strongly recommended. However Google Plus and Buffer sharers are not yet supported.
 
-*cocoapods support is still experimental, and might not work in all use cases. If you experience problems, open an issue and install via Git submodule
-
-Installation via Git submodule
+Installation via Git submodule and Xcode subproject
 ----------------
 
 Step 1: Get ShareKit files 
@@ -85,6 +78,7 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * Social.framework (mark as optional, new in ios6) for all services natively supported in iOS (currently Facebook, Twitter, SinaWeibo)
 * StoreKit.framework (mark as optional, new in iOS6), libxml2.dylib for Evernote
 * QuartzCore.framework for Dropbox
+* MediaPlayer.framework, AssetsLibrary.framework, CoreText.framework, CoreMotion.framework for Google+ 
 
 If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
 
