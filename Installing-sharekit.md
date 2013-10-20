@@ -7,7 +7,7 @@ Installation via Cocoapods
 
 If you're new to Cocoapods [watch this](http://nsscreencast.com/episodes/5-cocoapods). To add ShareKit to your app, add `pod "ShareKit"` to your Podfile, and jump to [Step 4](#step-4-configuration). If you only want to add specific libraries, like Facebook you can use `pod "ShareKit/Facebook"` and repeat that for each library.
 
-This method is much easier than the subproject way (steps 1-3) and is strongly recommended. However Google Plus and Buffer sharers are not yet supported.
+This method is much easier than the subproject way (steps 1-3) and is strongly recommended. However Buffer sharers is not supported yet.
 
 Installation via Git submodule and Xcode subproject
 ----------------
