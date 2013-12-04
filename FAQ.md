@@ -100,34 +100,7 @@ You must set CFBundleAllowMixedLocalizations (or "Localized resources can be mix
 
 **Q: Is there any way to find username logged in each service?**
 
-Yes. There are two ways services interact with ShareKit - some store credentials in user's keychain, some do not. If they do not, you have to fetch available user info (e.g. username):
-```
-[SHKFacebook getUserInfo];
-```
-or
-```
-[SHKTwitter getUserInfo];
-```
-The user info is then fetched and stored in kSHK<sharerName>UserInfo> key in NSUserDefaults. You might want to wait for `@"SHKSendDidFinish"` notification and then update your UI. Some examples how to retrieve actual user names are bellow:
-
-Facebook:
-```objective-c
-    NSDictionary *facebookUserInfo = [[NSUserDefaults standardUserDefaults] objectForKey:@"kSHKFacebookUserInfo"];
-    NSString *fbUserName = [facebookUserInfo objectForKey:@"name"];
-```
-Twitter (pre iOS 5. In iOS 5 you have to ask account framework for available twitter users):
-```objective-c
-    NSDictionary *twitterUserInfo = [[NSUserDefaults standardUserDefaults] objectForKey:@"kSHKTwitterUserInfo"];
-    NSString *twUserName = [twitterUserInfo objectForKey:@"screen_name"];
-```
-basic (non OAuth) sharers (sharer ID is a name of the sharer's class, e.g. SHKTumblr):
-```objective-c
-    [SHK getAuthValueForKey:@"username" forSharer:sharerId];
-```
-or some sharers (Tumblr, Google reader) use email as username:
-```objective-c
-    [SHK getAuthValueForKey:@"email" forSharer:sharerId];
-```
+Yes. You can call ```+ (NSString *)username;``` method on any sharer class, e.g. ```[SHKFlickr username]```. Keep in mind, that OAuth based sharers must fetch the info after successful login. They do it automatically after successful login. You might want to listen to ```SHKSendDidFinishNotification``` and then update your UI with username.
 
 **Q: How can I enable thorough debug console output for ShareKit?**
 
