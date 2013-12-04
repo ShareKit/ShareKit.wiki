@@ -1,4 +1,5 @@
 - Flickr can share photo file (thus preserves exif info). No longer needs ObjectiveFlickr submodule.
+- Added new configuration option for Flickr `- (NSString *)flickrPermissions`
 - LinkedIn can get user info
 - iOS Twitter sharer is now fully standalone, can share video and large photos via yfrog, can fetch user info. Everything is handled via SLRequest.
 - iOS Facebook can share videos, fetch user info via SLRequest. In case you remove SHKFacebook, there is no need for Facebook-ios-sdk nor app delegates calls and URL scheme in info.plist
