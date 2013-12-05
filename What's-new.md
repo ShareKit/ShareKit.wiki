@@ -1,3 +1,4 @@
+- Enhanced URL share for LinkedIn (you can explicitly set picture and description via item.URLPictureURI and item.URLDescription. Deprecated facebookURLShareDescription and facebookURLSharePictureURI as they were Facebook specific.)
 - Flickr can share photo file (thus preserves exif info) and video. No longer needs ObjectiveFlickr submodule.
 - Added new configuration option for Flickr `- (NSString *)flickrPermissions`
 - LinkedIn can get user info
