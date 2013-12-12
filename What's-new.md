@@ -1,3 +1,4 @@
+- Native sharing for Google+. This means share sheet is presented within the app, instead of a trip to mobile Safari. As a bonus, image (UIImage or file) and video file share has been added. **There is a breaking change: GTL subproject and Google Plus SDK target have been removed. You have to add Frameworks/GoogleOpenSource.framework to your project instead (also if you use YouTube only). Also add Frameworks/GooglePlus.bundle**
 - Enhanced URL share for LinkedIn (you can explicitly set picture and description via item.URLPictureURI and item.URLDescription. Deprecated facebookURLShareDescription and facebookURLSharePictureURI as they were Facebook specific.)
 - Flickr can share photo file (thus preserves exif info) and video. No longer needs ObjectiveFlickr submodule.
 - Added new configuration option for Flickr `- (NSString *)flickrPermissions`
