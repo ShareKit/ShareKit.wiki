@@ -78,7 +78,7 @@ Expand the 'Frameworks' group in your project's file list. Make sure you have th
 * Social.framework (mark as optional, new in ios6) for all services natively supported in iOS (currently Facebook, Twitter, SinaWeibo)
 * StoreKit.framework (mark as optional, new in iOS6), libxml2.dylib for Evernote
 * QuartzCore.framework for Dropbox
-* MediaPlayer.framework, AssetsLibrary.framework, CoreText.framework, CoreMotion.framework for Google+ 
+* MediaPlayer.framework, AssetsLibrary.framework, CoreText.framework, CoreMotion.framework, AddressBook.framework for Google+ 
 * ImageIO.framework for PhotoAlbum action
 
 If you are missing any frameworks, go to your app target - Build Phases - Link Binary With Libraries - add missing libraries by pressing small + in the left bottom corner of the Link Binary With Libraries section.
