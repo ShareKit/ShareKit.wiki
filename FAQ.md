@@ -26,6 +26,10 @@ Your project git repo treats submodules as a reference to particular commit - no
 
 (*) if you look at some of the submodules original repo on github (say facebook-ios-sdk), you may notice, that there is newer commit, than that you got with submodule update. This is because submodule update does checkout submodule to the commit specified in ShareKit, which may not be the latest in original submodule's repo.
 
+**Q: How can I support older iOS?**
+
+You can use 9bb1fcfad979eb7b0c73104aa1e505b3c16115f2 commit for 5.0-5.1.
+
 **Q: How can I customize ShareKit's action sheet? I do not need "more..." button and just need to always show some specific services only. Say Twitter, Facebook and Mail.**
 
 It is super-easy now:
