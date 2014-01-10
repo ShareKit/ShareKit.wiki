@@ -6,7 +6,7 @@ The new service should inherit as much functionality as possible from ShareKit's
 
 For creating a new service, use [updated service templates](https://github.com/ShareKit/ShareKit/tree/master/Documentation). You can read through them and create new sharer easily as you go. If you want to dig deeper, there is a lot of useful and (sometimes) valid info in [original old developer's guidelines](http://getsharekit.com/add/). Here is a couple of further advices, which are specific to ShareKit 2.x:
 
-* Check the demo app, accounts view. When you start making new sharer, first make sure, that authentication is solid. This means implementing login, logoff, user info. Only after making sure your new sharer works well with accounts view, continue with the sharing content.
+* Check the demo app, accounts view. When you start making new sharer, first make sure, that authentication is solid. This means implementing login, logoff, user info. Only after making sure your new sharer works well with accounts view within the demo app, continue with the sharing content.
 
 * ShareKit is now subproject, and each sharer has its own target. Do not forget to:
   - create a new target for your sharer (you can copy any existing target and adjust). 
