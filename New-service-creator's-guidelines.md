@@ -4,7 +4,9 @@ The new service should inherit as much functionality as possible from ShareKit's
 * **SHKiOSSharer** for services using builtin iOS social.framework, such as Twitter, Facebook, SinaWeibo
 * **SHKSharer** for all other services
 
-For creating a new service, use [updated service templates](https://github.com/ShareKit/ShareKit/tree/master/Documentation). You can read through them and create new sharer easily as you go. If you want to dig deeper, there is a lot of useful and still valid info in [original old developer's guidelines](http://getsharekit.com/add/). Here is a couple of further advices, which are specific to ShareKit 2.x:
+For creating a new service, use [updated service templates](https://github.com/ShareKit/ShareKit/tree/master/Documentation). You can read through them and create new sharer easily as you go. If you want to dig deeper, there is a lot of useful and (sometimes) valid info in [original old developer's guidelines](http://getsharekit.com/add/). Here is a couple of further advices, which are specific to ShareKit 2.x:
+
+* Check the demo app, accounts view. When you start making new sharer, first make sure, that authentication is solid. This means implementing login, logoff, user info. Only after making sure your new sharer works well with accounts view, continue with the sharing content.
 
 * ShareKit is now subproject, and each sharer has its own target. Do not forget to:
   - create a new target for your sharer (you can copy any existing target and adjust). 
@@ -12,9 +14,7 @@ For creating a new service, use [updated service templates](https://github.com/S
   
 * The place to add app's API keys is primarily `DefaultSHKConfigurator.m` . Old `Config.h` way of configuring ShareKit is removed. Please add API keys for ShareKit demo app - this will greatly simplify maintenance of ShareKit.
 
-* sometimes programmers need to show logged in usernames somewhere in the app. If the service uses OAuth for authentication, this info is not stored locally - we need to fetch it from the service after successful login. We introduced new SHKItem's shareType SHKShareTypeUserInfo. If your service uses OAuth, please implement it. Look at SHKTwitter, or SHKFacebook to get an idea.
-
-* ShareKit has a form (`SHKFormController`) used for editing the share content. This one is not ideal when you expect the user to write longer text message, but is suitable if the service requires some other settings such as tags, private settings etc. For sharers, which use only a text field you can choose alternative form (`SHKFormControllerLargeTextField`). Please see, how it is used in SHKTwitter and SHKFacebook.
+* Sometimes programmers need to show logged in usernames somewhere in the app. If the service uses OAuth for authentication, this info is not stored locally - we need to fetch it from the service after successful login. We introduced new SHKItem's shareType SHKShareTypeUserInfo. If your service uses OAuth, please implement it. Look at SHKTwitter, or SHKFacebook to get an idea.
 
 * For better understanding of ShareKit flow there are ShareKit's flowcharts in the [documents folder](https://github.com/ShareKit/ShareKit/tree/master/Documentation). Pay attention to blue objects, everything else should be handled by the ShareKit framework.
 
