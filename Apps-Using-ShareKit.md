@@ -16,7 +16,9 @@
 14. [ECHO - hear to play](www.echo-app.net) A space flyier using positional audio and accelerometer (also Voice Over for visually impaired players)
 15. [Healthy Timeline](https://itunes.apple.com/us/app/healthy-timeline/id515308876?ls=1&mt=8) — Track Everything In Your Health Life! (iOS APP)
 16. [Color Patterns](http://appid.co/ios/627018027) - rediscover the joy of coloring with the iPad coloring app designed especially for grown-ups. Sharing implemented with Facebook, Twitter, Instagram, Flickr, Evernote and Dropbox.
-16. [Flip-O-Matic](https://itunes.apple.com/app/flip-o-matic/id437874196) - transforms your pictures into a fascinating composition of symmetric patterns.
-
+17. [Flip-O-Matic](https://itunes.apple.com/app/flip-o-matic/id437874196) - transforms your pictures into a fascinating composition of symmetric patterns.
+18. [deGeo - Geotag Remover](http://mobileinfocenter.com/degeo/) Photo sharing tool with locational privacy focus.
+19. [MacHash News](https://itunes.apple.com/us/app/machash-news/id407673940?mt=8) Apple news aggregator.
+20. [Gossip Bucket](https://itunes.apple.com/us/app/gossip-bucket-celebrity-news/id445712495?mt=8) Celebrity news app.
 
 **Feel free to add your application to the list.**
