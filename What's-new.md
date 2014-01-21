@@ -1,3 +1,11 @@
+- Dropbox enhancements:
+     1. can get userInfo, 
+     2. user can pick directory where to save the file or you can pre fill it via ```item.dropboxDestinationDirectory```.
+     3. shows upload progress
+- TextMessage sharer can accept attachments for iMessage or MMS
+- ShareKit can send successful share response included in ```SHKSendDidFinishNotification```'s userInfo. Currently implemented for Dropbox only.
+- Facebook-ios-sdk updated to 3.11
+
 **2.5.1**
 - Google+ SDK updated to 1.5.0 **Breaking change: you have to add AddressBook.framework**
 
