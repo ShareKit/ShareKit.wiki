@@ -1,4 +1,5 @@
-- SHKActivityIndicator has been decoupled. The only place it is called from is shareDelegate. You can easily subclass SHKActivityIndicator and use your own implementation. **Possible breaking change: In case you have your own share delegate, make sure it implements all SHKActivityIndicator calls**.
+- Methods declared in SHKSharer.h intended to be used only by sharer subclasses were moved into SHKSharer_protected.h. **Possible breaking change: if you use your own SHKSharer subclass, import SHKSharer_protected.h in implementation file.**
+- You can supply custom SHKActivityIndicator subclass using ```- (Class)SHKActivityIndicatorSubclass``` method in your configurator.  **Possible breaking change: In case you have your own share delegate, make sure it implements, or inherits all new SHKActivityIndicator calls, otherwise indicator might not display, or dismiss well.**
 - Dropbox enhancements:
      1. can get userInfo, 
      2. user can pick directory where to save the file or you can pre fill it via ```item.dropboxDestinationDirectory```.
