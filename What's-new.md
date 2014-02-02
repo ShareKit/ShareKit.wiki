@@ -1,3 +1,6 @@
+- added SHKUploadsViewController. It keeps a track of uploads progress + you can cancel uploads from there. Only sharers reporting progress are shown (currently Dropbox, YouTube). 
+
+**2.5.3**
 - Methods declared in SHKSharer.h intended to be used only by sharer subclasses were moved into SHKSharer_protected.h. **Possible breaking change: if you use your own SHKSharer subclass, import SHKSharer_protected.h in implementation file.**
 - You can supply custom SHKActivityIndicator subclass using ```- (Class)SHKActivityIndicatorSubclass``` method in your configurator.  **Possible breaking change: In case you have your own share delegate, make sure it implements, or inherits all new SHKActivityIndicator calls, otherwise indicator might not display, or dismiss well.**
 - Dropbox enhancements:
