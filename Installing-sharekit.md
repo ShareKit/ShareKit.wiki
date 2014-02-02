@@ -271,7 +271,7 @@ Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernot
 			<string>Google Plus</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>[com.yourcompany.whatever]</string>
+				<string>[bundleID]</string>
 			</array>
 		</dict>
 		<dict>
