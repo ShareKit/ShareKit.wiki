@@ -123,7 +123,9 @@ Step 5: Calling ShareKit
 
 In any class where you call ShareKit, you'll need to include the ShareKit header at the top. At the top of your class you'll probably see other imports already. Add ShareKit to the list:
 
-    #import "ShareKit.h"
+```objective-c
+#import "ShareKit.h"
+```
 
 **Add a Share Button**
 
@@ -134,11 +136,7 @@ This section is subjective and entirely depends on how you design your app. It a
 You need to add a way to allow the user to say 'hey, I want to share this!'. It is up to you where to place this button and even what it looks like. If your app has a UIToolbar or UINavigationBar, a common practice is adding a UIBarButtonItem with the [UIBarButtonSystemItemAction](http://goo.gl/m7AF2) system item style.
 This icon has become the standard for sharing amongst iOS apps.
 
-An example may look like:
-
-```objective-c
-[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAction target:self action:@selector(share)];
-```
+An example may look like: `[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAction target:self action:@selector(share)];`
 
 **Handling the Button Action**
 
@@ -151,23 +149,24 @@ A user's entry point into ShareKit is an actionsheet. This actionsheet displays 
 
 The actionsheet will only display services that can respond to the item you want to share. So the first step is to create an object (SHKItem) that describes what you want to share (a url, image, text, or file). With that item, you create an actionsheet and display it to the user.
 Here are the 3 steps together. In this example we'll share a URL:
-```objective-c
-    - (void)myButtonHandlerAction
-    {
-      // Create the item to share (in this example, a url)
-      NSURL *url = [NSURL URLWithString:@"http://getsharekit.com"];
-      SHKItem *item = [SHKItem URL:url title:@"ShareKit is Awesome!" contentType:SHKURLContentTypeWebpage];
-    
-      // Get the ShareKit action sheet
-      SHKActionSheet *actionSheet = [SHKActionSheet actionSheetForItem:item];
 
-      // ShareKit detects top view controller (the one intended to present ShareKit UI) automatically,
-      // but sometimes it may not find one. To be safe, set it explicitly
-      [SHK setRootViewController:self];
+```objective-c
+- (void)myButtonHandlerAction {
+
+    // Create the item to share (in this example, a url)
+    NSURL *url = [NSURL URLWithString:@"http://getsharekit.com"];
+    SHKItem *item = [SHKItem URL:url title:@"ShareKit is Awesome!" contentType:SHKURLContentTypeWebpage];
     
-      // Display the action sheet
-      [actionSheet showFromToolbar:navigationController.toolbar];
-    }
+    // Get the ShareKit action sheet
+    SHKActionSheet *actionSheet = [SHKActionSheet actionSheetForItem:item];
+
+    // ShareKit detects top view controller (the one intended to present ShareKit UI) automatically,
+    // but sometimes it may not find one. To be safe, set it explicitly
+    [SHK setRootViewController:self];
+    
+    // Display the action sheet
+    [actionSheet showFromToolbar:navigationController.toolbar];
+}
 ```
 
 _That's it! ShareKit will take over from there and handle everything else. This includes logging the user in to their selected service, allowing them to edit the share item, displaying activity indicators, and even sharing offline._
@@ -185,8 +184,9 @@ Most ShareKit services support offline sharing. This means when a user shares so
 
 You just need to tell ShareKit when to retry these offline items. A good time to do this is when the app is opened. Simply add this line when you want ShareKit to try resending the items:
 
-    [SHK flushOfflineQueue];
-
+```objective-c
+[SHK flushOfflineQueue];
+```
 Step 7: Implement callback URL schemes
 --------------------------------------
 
@@ -198,7 +198,7 @@ Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernot
 #import "SHKGooglePlus.h"
 #import "SHKFacebook.h"
 #import "EvernoteSDK.h"
-#import "SHKBuffer.h"
+//#import "SHKBuffer.h"
 #import "PocketAPI.h"
 ```
 
@@ -223,20 +223,25 @@ Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernot
 {
     NSString* scheme = [url scheme];
     
+    NSRange pocketPrefixKeyRange = [(NSString *)SHKCONFIG(pocketConsumerKey) rangeOfString:@"-"];
+    NSRange range = {0, pocketPrefixKeyRange.location - 1};
+    NSString *pocketPrefixKeyPart = [(NSString *)SHKCONFIG(pocketConsumerKey) substringWithRange:range];
+    NSString *bundleID = [[NSBundle mainBundle] bundleIdentifier];
+
     if ([scheme hasPrefix:[NSString stringWithFormat:@"fb%@", SHKCONFIG(facebookAppId)]]) {
         return [SHKFacebook handleOpenURL:url];
-    } else if ([scheme isEqualToString:@"com.yourcompany.sharekitdemo"]) {
+    } else if ([[scheme lowercaseString] isEqualToString:[bundleID lowercaseString]]) {
         return [SHKGooglePlus handleURL:url sourceApplication:sourceApplication annotation:annotation];
     } else if ([scheme hasPrefix:[NSString stringWithFormat:@"db-%@", SHKCONFIG(dropboxAppKey)]]) {
         return [SHKDropbox handleOpenURL:url];
     } else if ([[NSString stringWithFormat:@"en-%@", [[EvernoteSession sharedSession] consumerKey]] isEqualToString:[url scheme]]) {
         return [[EvernoteSession sharedSession] canHandleOpenURL:url];
     } else if ([scheme hasPrefix:[NSString stringWithFormat:@"buffer%@", SHKCONFIG(bufferClientID)]]) {
-        return [SHKBuffer handleOpenURL:url];
-    } else if ([scheme hasPrefix:[NSString stringWithFormat:@"pocketapp%@", pocketPrefixKeyPart]]) {
+        //return [SHKBuffer handleOpenURL:url];
+    }else if ([scheme hasPrefix:[NSString stringWithFormat:@"pocketapp%@", pocketPrefixKeyPart]]) {
         return [[PocketAPI sharedAPI] handleOpenURL:url];
     }
-
+    
     return YES;
 }
 ```
