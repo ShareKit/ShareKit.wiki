@@ -1,4 +1,5 @@
-- More sharers canGetUserInfo:Hatena, Foursquare, Evernote. Now all sharers have implemented `+ (NSString *)username` 
+- added SHKAccountsViewController. It displays a list of available services, their authorisation status, logged in username and allows to login/logoff. 
+- more sharers canGetUserInfo:Hatena, Foursquare, Evernote. Now all sharers have implemented `+ (NSString *)username` 
 - added SHKUploadsViewController. It keeps a track of uploads progress + you can cancel uploads from there. Only sharers reporting progress are shown (currently Dropbox, YouTube). 
 
 **2.5.3**
