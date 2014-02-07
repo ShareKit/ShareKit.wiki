@@ -1,6 +1,6 @@
 Prerequisites
 ---------------------
-You'll need newest iOS SDK, and ShareKit supports iOS 5.1.1 devices and above.
+You'll need newest iOS SDK, and ShareKit supports iOS 6.0 devices and above.
 
 Installation via Cocoapods
 ----------------
