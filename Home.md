@@ -12,7 +12,7 @@ While Nate Weiner gets credit for his excellent work in getting the ball rolling
 So who is ShareKit now? _You_ are! We can't do it without your contribution of [feedback](https://github.com/ShareKit/ShareKit/issues), [features, and fixes](https://github.com/ShareKit/ShareKit/pulls)[.](http://slimfastclinic.com/)
 
 ## _Where_ is ShareKit?
-It _used_ to be [here](https://github.com/ideashower/ShareKit) (and in over 200 forked repositories) and, if you don't mind going off the beaten path, you're welcome to try any of those forks. But we think ShareKit is here at https://github.com/ShareKit/ShareKit.
+It _used_ to be [here](https://github.com/ideashower/ShareKit) (and in over 600 forked repositories) and, if you don't mind going off the beaten path, you're welcome to try any of those forks. But we think ShareKit is here at https://github.com/ShareKit/ShareKit.
 
 With the caveat that the source code referenced there is woefully out-of-date, a lot of the info on Nate Weiner's http://getsharekit.com is still very useful. By the way, we'd love your help in consolidating the ShareKit documentation; if you see something super useful on getsharekit.com, please feel free to replicate the info here on the Official ShareKit Wiki™!
 
