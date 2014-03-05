@@ -1,3 +1,4 @@
+- if the service supports it file uploads utilise NSInputStream (without loading complete file into memory)
 - more sharers can report upload progress (Flickr, Plurk, Tumblr, iOSTwitter, iOSFacebook)
 - added SHKAccountsViewController. It displays a list of available services, their authorisation status, logged in username and allows to login/logoff. 
 - more sharers canGetUserInfo:Hatena, Foursquare, Evernote. Now all sharers have implemented `+ (NSString *)username` 
