@@ -15,10 +15,11 @@ For granular use there are **mandatory "Static Library Core" + "OAuth", "SSKeyCh
 
 Now the framework is set, and you only need to add which sharers you need. For an example, if you want only Evernote and Delicious, you add **optional targets: "Delicious", "Evernote" and "Evernote SDK"**. Sharers which have own SDK have it in separate target, so that you might use different version of their sdk.
 
-Some services supply their SDK's as ready made static libs, or sub projects. Do not forget to add these too, if you want these sharers. They are:
+Some services supply their SDK's as ready made static libs, or sub projects. Add these too, if you want these sharers. They are:
 * Facebook - they have separate FacebookSDK.framework, see "Add 3rd Party Frameworks" in [install guide] (https://github.com/ShareKit/ShareKit/wiki/Installing-sharekit).
 * Google Plus - add Frameworks/GooglePlus.framework, Frameworks/GooglePlus.bundle and Frameworks/GoogleOpenSource.framework.
 * YouTube - add Frameworks/GoogleOpenSource.framework and Classes/ShareKit/Sharers/Services/Google OAuth Services/GTMOAuth2ViewTouch.xib to your app's target. 
 * Dropbox - add Frameworks/DropboxSDK.framework
+* OneNote - add Frameworks/LiveSDK.framework (also to copy bundle resources)
 
 I believe this way we combine the flexibility of adding ShareKit files manually (the old approach) and still enjoy benefits of subproject (the biggest one is flawless update, even if many things change in ShareKit's codebase).
