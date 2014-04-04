@@ -1,3 +1,4 @@
+- added OneNote sharer. You need to add LiveSDK.framework to link binary with libraries AND copy bundle resources build phases of your app's target.
 - if the service supports it file uploads utilise NSInputStream (without loading complete file into memory)
 - more sharers can report upload progress (Flickr, Plurk, Tumblr, iOSTwitter, iOSFacebook)
 - added SHKAccountsViewController. It displays a list of available services, their authorisation status, logged in username and allows to login/logoff. 
