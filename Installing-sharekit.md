@@ -87,6 +87,8 @@ If you are missing any frameworks, go to your app target - Build Phases - Link B
 
 Open ShareKit/Frameworks in finder and drag all frameworks and bundles to the frameworks group in your project navigator. Make sure that "Copy items into destination group's folder (if needed)" is NOT checked + select your app's target in "add to targets" section so that it is linked with your app. In case you do [granular install](https://github.com/ShareKit/ShareKit/wiki/Granular-install), drag only frameworks you need.
 
+For Microsoft OneNote you have to add LiveSDK.framework also to Copy Bundle Resources build phase of your app's target
+
 **Add resources**
 
 Some 3rd party SDK's come with resources (nibs, graphics..). Due to the static lib nature of ShareKit you have to add them manually to your project. Drag the "Resources - ShareKit Library" group from ShareKit.xcodeproj to your project. ![add resources](http://www.cocoaminers.com/files/ShareKitInstall2.resources.jpg) 
