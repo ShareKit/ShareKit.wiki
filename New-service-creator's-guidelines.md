@@ -14,7 +14,7 @@ For creating a new service, use [updated service templates](https://github.com/S
   
 * The place to add app's API keys is primarily `DefaultSHKConfigurator.m` . Old `Config.h` way of configuring ShareKit is removed. Please add API keys for ShareKit demo app - this will greatly simplify maintenance of ShareKit.
 
-* Sometimes programmers need to show logged in usernames somewhere in the app. If the service uses OAuth for authentication, this info is not stored locally - we need to fetch it from the service after successful login. We introduced new SHKItem's shareType SHKShareTypeUserInfo. If your service uses OAuth, please implement it. Look at SHKTwitter, or SHKFacebook to get an idea.
+* Sometimes programmers need to show logged in usernames somewhere in the app. If the service uses OAuth v1 for authentication, this info is not stored locally - we need to fetch it from the service after successful login. We introduced new SHKItem's shareType SHKShareTypeUserInfo. If your service uses OAuth v1, please implement it. Look at SHKTwitter, or SHKFacebook to get an idea. Not needed for OAuth2 services - they include username with token.
 
 * For better understanding of ShareKit flow there are ShareKit's flowcharts in the [documents folder](https://github.com/ShareKit/ShareKit/tree/master/Documentation). Pay attention to blue objects, everything else should be handled by the ShareKit framework.
 
