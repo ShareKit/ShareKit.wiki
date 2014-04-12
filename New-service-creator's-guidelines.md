@@ -21,3 +21,5 @@ For creating a new service, use [updated service templates](https://github.com/S
 * before using a new UI string, please look at existing strings in localizable.strings. The english file is the definite list of strings used in ShareKit so far. If you decide to use existing string, there is no need to translate it, and your sharer is already localized in all supported languages. **If you really need to add new strings, please add them to the end of english localizable.strings in new paragraph and comment what sharer they are for**, so that it is easier for translators to find what's new to translate.
 
 * update podspec for Cocoapods - add new version of podspec file to the CocoaPods/Specs repo.
+
+* Prepare new sharer for the fact user can revoke access on the service for the app. If the sharer encounters this, it should call - (void)shouldReloginWithPendingAction:(SHKSharerPendingAction)action. See how it is implemented in existing sharers. Using this auth view is presented instead of alert, and share continues automatically after successful login.
