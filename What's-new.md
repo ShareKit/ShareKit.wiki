@@ -1,3 +1,6 @@
+- Added new configuration item SHKSharerDelegateSubclass. You can easily enhance UI reaction to various share events. However, if you only want to change HUD, you can rather override SHKActivityIndicatorSubclass
+
+**2.5.7**
 - added OneNote sharer. You need to add LiveSDK.framework to link binary with libraries AND copy bundle resources build phases of your app's target.
 - if the service supports it file uploads utilise NSInputStream (without loading complete file into memory)
 - more sharers can report upload progress (Flickr, Plurk, Tumblr, iOSTwitter, iOSFacebook)
