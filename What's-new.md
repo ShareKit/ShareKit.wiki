@@ -1,3 +1,4 @@
+**2.5.9**
 - Added Pinterest sharer. In case you do subproject install you need to add Pinterest.embeddedframework to link binary with libraries AND copy bundle resources build phases of your app's target.
 - UI enhancement: if URL is a picture, or item.URLPictureURI is set the image is fetched and shown in share dialogue.
 - Added new configuration item SHKSharerDelegateSubclass. You can easily enhance UI reaction to various share events. However, if you only want to change HUD, you can rather override SHKActivityIndicatorSubclass
