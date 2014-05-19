@@ -24,6 +24,6 @@ Check our [FAQ](https://github.com/ShareKit/ShareKit/wiki/FAQ) section.
 
 ----
 
-ShareKit includes work from Jon Crosby ([OAuthConsumer](http://code.google.com/p/oauthconsumer/)), Sam Soffes ([SSKeychain](https://github.com/samsoffes/sskeychain) and [SSTextView] (https://github.com/soffes/sstoolkit)), Pierre-Yves Kerembellec ([PKMultipartInputStream](https://github.com/pyke369/PKMultipartInputStream)), Matej Bukovinski ([MBProgressHUD](https://github.com/jdg/MBProgressHUD)) and various services official SDK's. It also uses some graphic assets from doubleencore's [DETweetComposeViewController](https://github.com/doubleencore/DETweetComposeViewController).
+ShareKit includes work from Jon Crosby ([OAuthConsumer](http://code.google.com/p/oauthconsumer/)), Sam Soffes ([SSKeychain](https://github.com/samsoffes/sskeychain) and [SAMTextView] (https://github.com/soffes/SAMTextView)), Pierre-Yves Kerembellec ([PKMultipartInputStream](https://github.com/pyke369/PKMultipartInputStream)), Matej Bukovinski ([MBProgressHUD](https://github.com/jdg/MBProgressHUD)), Olivier Poitrey ([SDWebImage](https://github.com/rs/SDWebImage)), Giacomo Saccardo ([UIActivityIndicator-for-SDWebImage](https://github.com/JJSaccolo/UIActivityIndicator-for-SDWebImage)) and various services official SDK's. It also uses some graphic assets from doubleencore's [DETweetComposeViewController](https://github.com/doubleencore/DETweetComposeViewController).
 
 ShareKit is licensed by the [MIT Open Source License](http://getsharekit.com/license).
