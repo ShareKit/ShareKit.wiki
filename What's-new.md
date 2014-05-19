@@ -1,3 +1,6 @@
+- added Open in 1Password action
+- added Open in Chrome action
+
 **2.5.9**
 - Added Pinterest sharer. In case you do subproject install you need to add Pinterest.embeddedframework to link binary with libraries AND copy bundle resources build phases of your app's target.
 - UI enhancement: if URL is a picture, or item.URLPictureURI is set the image is fetched and shown in share dialogue.
