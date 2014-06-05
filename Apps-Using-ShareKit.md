@@ -20,5 +20,6 @@
 18. [deGeo - Geotag Remover](http://mobileinfocenter.com/degeo/) Photo sharing tool with locational privacy focus.
 19. [MacHash News](https://itunes.apple.com/us/app/machash-news/id407673940?mt=8) Apple news aggregator.
 20. [Gossip Bucket](https://itunes.apple.com/us/app/gossip-bucket-celebrity-news/id445712495?mt=8) Celebrity news app.
+21. [Imgfave](https://itunes.apple.com/us/app/imgfave/id544551585?mt=8) - An app for browsing and collecting amazing images.
 
 **Feel free to add your application to the list.**
