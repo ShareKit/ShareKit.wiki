@@ -1,6 +1,6 @@
-- simplified and reworked SHKFacebook. It was too complicated to keep it reliable. Updated to use Facebook-ios-sdk 3.14.1. **Breaking changes**:
+- simplified and reworked SHKFacebook. It was too complicated to keep it reliable. Updated to use Facebook-ios-sdk 3.16. Added file upload status reporting. **Breaking changes**:
     1. SHKFacebook does SSO authorisation only. If you wish to use SSO for users without account in iOS and social.framework for others see the implementation of `- (NSNumber*)forcePreIOS6FacebookPosting` in `DefaultSHKConfigurator`
-    2. SHKFacebook no longer holds reference to FBRequest. Now each SHKFacebook instance encapsulates one and only one FBRequest.
+    2. SHKFacebook no longer exposes reference to FBRequestConnection. Now each SHKFacebook instance encapsulates one and only one FBRequestConnection.
 - added Open in 1Password action
 - added Open in Chrome action
 
