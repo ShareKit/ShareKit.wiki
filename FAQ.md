@@ -30,6 +30,14 @@ Your project git repo treats submodules as a reference to particular commit - no
 
 You can use 9bb1fcfad979eb7b0c73104aa1e505b3c16115f2 commit for 5.0-5.1.
 
+**Q: How can I remove unwanted sharers when using git submodule/subproject install?**
+
+Easiest is to supply your own sharers plist, for more info see DefaultSHKConfigurator.m,
+
+    - (NSString *)sharersPlistName
+
+However, this way all sharers are compiled, though not included in your binary. If you wish not even compile them, there is a [granular install](https://github.com/ShareKit/ShareKit/wiki/Granular-install)
+
 **Q: How can I customize ShareKit's action sheet? I do not need "more..." button and just need to always show some specific services only. Say Twitter, Facebook and Mail.**
 
 It is super-easy now:
