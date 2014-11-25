@@ -5,21 +5,20 @@
 3. [Countdown Me](http://itunes.apple.com/us/app/countdown-me/id400459849?mt=8) - Beautiuseful way to track remaining days and count down to Calendar events right on your home screen — see remaining days without opening the app
 4. [The Moron Quiz](http://itunes.apple.com/us/app/the-moron-quiz/id412539501?ls=1&mt=8) - fun and clever quiz to test your smarts!
 5. [Irekia](http://itunes.apple.com/es/app/irekia/id383327242?mt=8) - Follow the activity of the Basque Government through news, pictures, and videos. Some versions of the app have [been released as open source](http://gradha.github.com/OpenIrekia-iOS/).
-6. [Downcast](http://www.downcastapp.com) - A very cool podcatcher for iOS
-7. [WhoNews](http://www.who-news.com) - For the very latest Doctor Who News on iOS
-8. [Love cards](http://itunes.apple.com/us/app/love-card-create-cute-fun/id499027768?ls=1&mt=8) - Send cute personalized love cards directly to your loved ones from your iPhone or iPad.
-9. [EgyptoName](http://www.prioregroup.com/iphone/egyptoname.aspx) - Translate your name and create a beautiful page using the Egyptian Hieroglyphics.
-10. [Echo](http://learnwithecho.com) - The best way to practice speaking English
-11. [BellaCi](http://itunes.apple.com/app/bellaci/id562776976?mt=8) - Turn yourself in a “performance” judge. Show your numeric VOTE with BellaCi.
-12. [YouTube](https://itunes.apple.com/us/app/youtube/id544007664)
-13. [Neon Starlight](https://itunes.apple.com/us/app/neon-starlight/id537655219) — An immersive 3D Robot Puzzle Game for iOS.
-14. [ECHO - hear to play](www.echo-app.net) A space flyier using positional audio and accelerometer (also Voice Over for visually impaired players)
-15. [Healthy Timeline](https://itunes.apple.com/us/app/healthy-timeline/id515308876?ls=1&mt=8) — Track Everything In Your Health Life! (iOS APP)
-16. [Color Patterns](http://appid.co/ios/627018027) - rediscover the joy of coloring with the iPad coloring app designed especially for grown-ups. Sharing implemented with Facebook, Twitter, Instagram, Flickr, Evernote and Dropbox.
-17. [Flip-O-Matic](https://itunes.apple.com/app/flip-o-matic/id437874196) - transforms your pictures into a fascinating composition of symmetric patterns.
-18. [deGeo - Geotag Remover](http://mobileinfocenter.com/degeo/) Photo sharing tool with locational privacy focus.
-19. [MacHash News](https://itunes.apple.com/us/app/machash-news/id407673940?mt=8) Apple news aggregator.
-20. [Gossip Bucket](https://itunes.apple.com/us/app/gossip-bucket-celebrity-news/id445712495?mt=8) Celebrity news app.
-21. [Imgfave](https://itunes.apple.com/us/app/imgfave/id544551585?mt=8) - An app for browsing and collecting amazing images.
+8. [WhoNews](http://www.who-news.com) - For the very latest Doctor Who News on iOS
+9. [Love cards](http://itunes.apple.com/us/app/love-card-create-cute-fun/id499027768?ls=1&mt=8) - Send cute personalized love cards directly to your loved ones from your iPhone or iPad.
+10. [EgyptoName](http://www.prioregroup.com/iphone/egyptoname.aspx) - Translate your name and create a beautiful page using the Egyptian Hieroglyphics.
+11. [Echo](http://learnwithecho.com) - The best way to practice speaking English
+12. [BellaCi](http://itunes.apple.com/app/bellaci/id562776976?mt=8) - Turn yourself in a “performance” judge. Show your numeric VOTE with BellaCi.
+13. [YouTube](https://itunes.apple.com/us/app/youtube/id544007664)
+14. [Neon Starlight](https://itunes.apple.com/us/app/neon-starlight/id537655219) — An immersive 3D Robot Puzzle Game for iOS.
+15. [ECHO - hear to play](www.echo-app.net) A space flyier using positional audio and accelerometer (also Voice Over for visually impaired players)
+16. [Healthy Timeline](https://itunes.apple.com/us/app/healthy-timeline/id515308876?ls=1&mt=8) — Track Everything In Your Health Life! (iOS APP)
+17. [Color Patterns](http://appid.co/ios/627018027) - rediscover the joy of coloring with the iPad coloring app designed especially for grown-ups. Sharing implemented with Facebook, Twitter, Instagram, Flickr, Evernote and Dropbox.
+18. [Flip-O-Matic](https://itunes.apple.com/app/flip-o-matic/id437874196) - transforms your pictures into a fascinating composition of symmetric patterns.
+19. [deGeo - Geotag Remover](http://mobileinfocenter.com/degeo/) Photo sharing tool with locational privacy focus.
+20. [MacHash News](https://itunes.apple.com/us/app/machash-news/id407673940?mt=8) Apple news aggregator.
+21. [Gossip Bucket](https://itunes.apple.com/us/app/gossip-bucket-celebrity-news/id445712495?mt=8) Celebrity news app.
+22. [Imgfave](https://itunes.apple.com/us/app/imgfave/id544551585?mt=8) - An app for browsing and collecting amazing images.
 
 **Feel free to add your application to the list.**
