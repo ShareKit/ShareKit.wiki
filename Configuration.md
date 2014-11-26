@@ -9,6 +9,8 @@ You have to sign up for each api key, but they are all free and sign-ups are qui
 
 If you look at DefaultSHKConfigurator.m file, you will see instructions and links for each web service, which should help you to go through this smoothly.
 
+**Please, NEVER use credentials from the demo app!!! Always apply for your own.**
+
 ## Configuration Methods
 
 ShareKit is intended to be incorporated as a submodule, and we moved configuration out of the ShareKit source code. This is a significant change, if you were used to configure it old `SHKConfig.h` way.
