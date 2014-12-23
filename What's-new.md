@@ -1,3 +1,8 @@
+**4.0.0**
+- deprecated SHKActionSheet, introduced SHKAlertController (see #992)
+
+**3.0.2**
+- GooglePlus sdk updated to 1.7.1
 - the demo app is not a part of this repo anymore. You can find it [here](https://github.com/ShareKit/ShareKit-Demo-App). The reasons for this change are in the [commit description](https://github.com/ShareKit/ShareKit/commit/eb095f516d9289cafdfe10eff7a28a641b174328).
 
 **3.0.1**
