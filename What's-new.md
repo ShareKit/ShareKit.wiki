@@ -1,5 +1,5 @@
 **4.0.0**
-- deprecated SHKActionSheet, introduced SHKAlertController (see #992)
+- **Breaking change**: deprecated SHKActionSheet, introduced SHKAlertController (see #992)
 
 **3.0.2**
 - GooglePlus sdk updated to 1.7.1
