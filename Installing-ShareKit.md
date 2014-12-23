@@ -162,22 +162,33 @@ Here are the 3 steps together. In this example we'll share a URL:
     // Create the item to share (in this example, a url)
     NSURL *url = [NSURL URLWithString:@"http://getsharekit.com"];
     SHKItem *item = [SHKItem URL:url title:@"ShareKit is Awesome!" contentType:SHKURLContentTypeWebpage];
-    
-    // Get the ShareKit action sheet
-    SHKActionSheet *actionSheet = [SHKActionSheet actionSheetForItem:item];
 
     // ShareKit detects top view controller (the one intended to present ShareKit UI) automatically,
     // but sometimes it may not find one. To be safe, set it explicitly
     [SHK setRootViewController:self];
     
     // Display the action sheet
-    [actionSheet showFromToolbar:navigationController.toolbar];
+    if (NSClassFromString(@"UIAlertController")) {
+        
+        //iOS 8+
+        SHKAlertController *alertController = [SHKAlertController actionSheetForItem:item];
+        [alertController setModalPresentationStyle:UIModalPresentationPopover];
+        UIPopoverPresentationController *popPresenter = [alertController popoverPresentationController];
+        popPresenter.barButtonItem = self.toolbarItems[1];
+        [self presentViewController:alertController animated:YES completion:nil];
+        
+    } else {
+        
+        //deprecated
+        SHKActionSheet *actionSheet = [SHKActionSheet actionSheetForItem:item];
+        [actionSheet showFromToolbar:self.navigationController.toolbar];
+    }
 }
 ```
 
 _That's it! ShareKit will take over from there and handle everything else. This includes logging the user in to their selected service, allowing them to edit the share item, displaying activity indicators, and even sharing offline._
 
-Note: How/Where you display the action sheet is up to you. On an iPad you may want to display this as a popover from your share button. For all possible options, take a look at the [UIActionSheet documentation](http://goo.gl/LybpQ).
+Note: How/Where you display the action sheet is up to you. On an iPad you may want to display this as a popover from your share button. For all possible options, take a look at the [UIAlertController documentation](https://developer.apple.com/library/prerelease/ios/documentation/UIKit/Reference/UIAlertController_class/index.html) or if you are targeting iOS older than iOS 8 [UIActionSheet documentation](http://goo.gl/LybpQ).
 
 To see examples sharing other types of content (images, text, or files) see [additional documentation at getsharekit.com](http://getsharekit.com/docs/) or the example project included in the ShareKit download.
 
