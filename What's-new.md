@@ -1,3 +1,7 @@
+**4.0.3**
+- added WhatsApp sharer, capable of all types of shares
+- Facebook iOS SDK is updated to 3.22
+
 **4.0.0**
 - **Breaking change**: deprecated SHKActionSheet, introduced SHKAlertController (see #992)
 
