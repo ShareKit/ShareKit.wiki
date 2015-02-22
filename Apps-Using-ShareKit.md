@@ -20,5 +20,6 @@
 20. [MacHash News](https://itunes.apple.com/us/app/machash-news/id407673940?mt=8) Apple news aggregator.
 21. [Gossip Bucket](https://itunes.apple.com/us/app/gossip-bucket-celebrity-news/id445712495?mt=8) Celebrity news app.
 22. [Imgfave](https://itunes.apple.com/us/app/imgfave/id544551585?mt=8) - An app for browsing and collecting amazing images.
+23. [ShareEverywhere](https://itunes.apple.com/us/app/shareeverywhere/id907852534?ls=1&mt=8&at=11lmMT&ct=github) - uses the new iOS 8 Sharing functionality so you can save links and images from all your favourite apps to a wide variety of services, all using the same, simple interface.
 
 **Feel free to add your application to the list.**
