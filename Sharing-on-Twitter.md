@@ -6,21 +6,22 @@ This is by far the easiest way to share with ShareKit. Using iOS' own native sha
 
 In your view controller you'll need to import the following header files:
 
-    #import <ShareKit/ShareKit.h>
-    #import <ShareKit/SHKiOSTwitter.h>
+    #import "ShareKit.h"
+    #import "SHKiOSTwitter.h"
 
 ###Sharing an Item Natively
 
 After adding your dependencies (the header files), it's trivial to share an item:
 
-    SHKItem *item = [[SHKItem alloc] init];
-    item.title = @"This is what I am actually tweeting.";
+    // In this example I'm adding "my-image" stored locally.
+    UIImage *myImage = [UIImage imageNamed:@"my-image.png"];
 
+    NSString *myTitle = @"This is what I am actually tweeting.";
+
+    SHKItem *item = [SHKItem image:myImage title:myTitle];
+    
     // If sharing a web page I need to add a NSURL.
     item.url = [NSURL URLWithString:@"http://github.com"];
-
-    // In this example I'm adding "my-image" stored locally.
-    item.image = [UIImage imageNamed:@"my-image.png"];
 
     // Share item on twitter
     [SHKiOSTwitter shareItem:item];
