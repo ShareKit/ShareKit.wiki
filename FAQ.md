@@ -120,33 +120,7 @@ Uncomment line 18 in `Debug.h`
 
 **Q: Can I enable auto–share for certain services?**
 
-Yes. Some sharers is auto-share disabled by default. The easiest way to enable auto–share is to create a class Category for each SHKSharer and override `- (BOOL)shouldAutoShare` method. For example:
-```objective-c
-// SHK+Autoshare.h
-#import "SHKTwitter.h"
-#import "SHKFacebook.h"
-
-@interface SHKTwitter(Autoshare)
-@end
-
-@interface SHKFacebook(Autoshare)
-@end
-```
-
-```objective-c
-// SHK+Autoshare.m
-#import "SHK+Autoshare.h"
-
-@implementation SHKTwitter(Autoshare)
-- (BOOL)shouldAutoShare { return YES; }
-@end
-
-@implementation SHKFacebook(Autoshare)
-- (BOOL)shouldAutoShare { return YES; }
-@end
-```
-
-The compiler launch a warning with this change and this is the answer > http://stackoverflow.com/a/13389178/931451 Please, put the correct answer.
+Yes. Some sharers is auto-share disabled by default - you can not autoshare with them. For those you can, the easiest way to enable auto–share is to create a subclass for desired SHKSharer and override `- (BOOL)shouldAutoShare` method. 
 
 **Q: Is there a flowchart of ShareKit's workflow?**
 
