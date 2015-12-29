@@ -1,7 +1,7 @@
 _Already know you want it? Jump straight to [[Installing ShareKit]]._
 
 ## _What_ is ShareKit?
-ShareKit is open source, drop-in share features for all iOS apps. You can check, what's new [here](https://github.com/ShareKit/ShareKit/wiki/What's-new).
+ShareKit is open source, drop-in share features for all iOS apps. You can check, what's new [here](https://github.com/ShareKit/ShareKit/blob/master/CHANGELOG.md).
 
 ## _Why_ is ShareKit?
 Because otherwise every iOS developer would have to individually track and maintain disparate SDK integrations for each sharing service for each app that has sharing features. ShareKit keeps you [DRY](http://www.google.com/search?client=safari&rls=en&q=dry+principle&ie=UTF-8&oe=UTF-8).
