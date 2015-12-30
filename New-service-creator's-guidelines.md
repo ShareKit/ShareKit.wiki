@@ -1,6 +1,6 @@
 The new service should inherit as much functionality as possible from ShareKit's base classes. This is crucial for maintainability of the ShareKit:
 
-*  **SHKOAuthSharer** for services using OAuth for authentication
+*  **SHKOAuthSharer** for services using OAuth for authentication, except those providing their own sdk with OAuth implementation
 * **SHKiOSSharer** for services using builtin iOS social.framework, such as Twitter, Facebook, SinaWeibo
 * **SHKSharer** for all other services
 
