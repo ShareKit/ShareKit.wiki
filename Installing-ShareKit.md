@@ -59,7 +59,7 @@ Now make small adjustments in your project's app target:
 
 1. change your project's app target build settings:
 
-  - _User header search paths_: set it RECURSIVELY to the directory where you put submodules in. If you followed our install wiki, it should be Submodules/ . Two asterisks are a sign, that you have checked Recursive option.
+  - _User header search paths_ **AND** _Header search paths_: set it RECURSIVELY to the directory where you put submodules in. If you followed our install wiki, it should be Submodules/ . Two asterisks are a sign, that you have checked Recursive option.
 ![user header search path](http://www.cocoaminers.com/files/ShareKitInstall2.4.1.jpg)
 
   - _Other Linker Flags_: -ObjC
@@ -210,17 +210,19 @@ Step 7: Implement callback URL schemes
 Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernote, Buffer, Pocket) during share - either for authorisation (Single Sign On) or for presenting share dialogue. Here you configure your app to be able to handle callback. If you do not use any of these sharers, you can omit corresponding lines. In your AppDelegate.m file:
 
 1. add headers:
-```objective-c
+
+	```objective-c
 #import "SHKDropbox.h"
 #import "SHKGooglePlus.h"
 #import "SHKFacebook.h"
 #import "EvernoteSDK.h"
 //#import "SHKBuffer.h"
 #import "PocketAPI.h"
+#import "PDKClient.h"
 ```
 
 1. add (or change, if already exist) these methods:
-```objective-c
+	```objective-c
 - (void)applicationDidBecomeActive:(UIApplication *)application
 {
     [SHKFacebook handleDidBecomeActive];
@@ -255,16 +257,17 @@ Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernot
         return [[EvernoteSession sharedSession] canHandleOpenURL:url];
     } else if ([scheme hasPrefix:[NSString stringWithFormat:@"buffer%@", SHKCONFIG(bufferClientID)]]) {
         //return [SHKBuffer handleOpenURL:url];
-    }else if ([scheme hasPrefix:[NSString stringWithFormat:@"pocketapp%@", pocketPrefixKeyPart]]) {
+    } else if ([scheme hasPrefix:[NSString stringWithFormat:@"pocketapp%@", pocketPrefixKeyPart]]) {
         return [[PocketAPI sharedAPI] handleOpenURL:url];
+    } else if ([scheme hasPrefix:[NSString stringWithFormat:@"pdk%@", SHKCONFIG(pinterestAppId)]]) {
+        return [[PDKClient sharedInstance] handleCallbackURL:url];
     }
-    
     return YES;
 }
 ```
 
-3. Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the key "URL types" (don't forget to replace [....] by your actual app id's or settings):
-```objective-c
+3.  Finally, add the custom URL scheme to the file MyiPhoneApp-Info.plist, for the key "URL types" (don't forget to replace [....] by your actual app id's or settings):
+	```objective-c
 <key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -307,10 +310,45 @@ Some sharers make a trip to a different app (Facebook, Google+, Dropbox, Evernot
 				<string>buffer[bufferClientID]</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Pocket</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>pocketapp[your Pocket app id here]</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>pdk[your Pinterest AppId here]</string>
+			</array>
+		</dict>
 	</array>
 ```
+  some more info:
+  * [Facebook SSO](http://developers.facebook.com/docs/guides/mobile/ios_sso/)
+  * [Evernote SSO](https://github.com/evernote/evernote-sdk-ios)
 
-some more info:
-
-* [Facebook SSO](http://developers.facebook.com/docs/guides/mobile/ios_sso/)
-* [Evernote SSO](https://github.com/evernote/evernote-sdk-ios)
+4.  Due to iOS9's App Transport Security, you have to add ATS exception for Pinterest like this
+	```objectivec
+<key>LSApplicationQueriesSchemes</key>
+<array>
+	<string>pinterestsdk.v1</string>
+</array>
+<key>NSAppTransportSecurity</key>
+<dict>
+	<key>NSExceptionDomains</key>
+	<dict>
+		<key>pinit</key>
+		<dict>
+			<key>NSIncludesSubdomains</key>
+			<true/>
+			<key>NSThirdPartyExceptionRequiresForwardSecrecy</key>
+			<false/>
+		</dict>
+	</dict>
+</dict>
+```
