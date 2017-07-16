@@ -22,5 +22,6 @@
 22. [Imgfave](https://itunes.apple.com/us/app/imgfave/id544551585?mt=8) - An app for browsing and collecting amazing images.
 23. [ShareEverywhere](https://itunes.apple.com/us/app/shareeverywhere/id907852534?ls=1&mt=8&at=11lmMT&ct=github) - uses the new iOS 8 Sharing functionality so you can save links and images from all your favourite apps to a wide variety of services, all using the same, simple interface.
 24. [VectorSNAP](https://itunes.apple.com/us/app/vectorsnap/id679042227?mt=8) - Vector photography app that lets you be creative with vector versions of your photos and designs.
+25. [Storyfy](https://itunes.apple.com/us/app/storyfy-slideshow-maker-with-music-and-titles/id1148332364?mt=8) - Provides a tool to tell the stories with the pictures taken with your phone.
 
 **Feel free to add your application to the list.**
