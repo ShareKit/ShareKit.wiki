@@ -1,15 +1,15 @@
-##Native
+## Native
 
 This is by far the easiest way to share with ShareKit. Using iOS' own native sharing, you don't need to setup an [SHKConfigurator](https://github.com/ShareKit/ShareKit/blob/master/Classes/ShareKit/Configuration/DefaultSHKConfigurator.m) or third-party application with Twitter at all.
 
-###Imports
+### Imports
 
 In your view controller you'll need to import the following header files:
 
     #import "ShareKit.h"
     #import "SHKiOSTwitter.h"
 
-###Sharing an Item Natively
+### Sharing an Item Natively
 
 After adding your dependencies (the header files), it's trivial to share an item:
 
@@ -30,9 +30,9 @@ Typically this code would be inside of an IBAction.
 
 Of key importance is the usage of **SHKiOSTwitter** and not **SHKTwitter**. SHKTwitter we'll go over next in sharing non-natively.
 
-##Non-Native
+## Non-Native
 
-###Creating an App on Twitter
+### Creating an App on Twitter
 
 Before we can share anything with ShareKit, non-natively, we need to setup our application with [Twitter](http://dev.twitter.com/apps).
 
@@ -40,7 +40,7 @@ Before we can share anything with ShareKit, non-natively, we need to setup our a
 
 Once you've created your app you're going to need your API **key** and **secret**. But first, we have to create our SHKConfigurator.
 
-###Subclassing DefaultSHKConfigurator
+### Subclassing DefaultSHKConfigurator
 
 Add a new file to your project, and make it a subclass of **DefaultSHKConfigurator** (for the purposes of this guide we're going to call it **MySHKConfigurator**. Once created you should have a very empty implementation file that looks something like this:
 
@@ -134,7 +134,7 @@ However, sharing that item requires a bit more logic, as native iOS sharing was 
 
 The final thing we need to do before the previous code will work is setting our MySHKConfigurator so ShareKit knows our app settings, we do this as early as possible, so in the AppDelegate.
 
-###Configuring ShareKit
+### Configuring ShareKit
 
     #import "MySHKConfigurator.h"
     #import "SHKConfiguration.h"
