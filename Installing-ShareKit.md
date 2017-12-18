@@ -1,13 +1,13 @@
 Prerequisites
 ---------------------
-You'll need newest iOS SDK, and ShareKit supports iOS 6.0 devices and above.
+You'll need newest iOS SDK, and ShareKit supports iOS 8.0 devices and above.
 
 Installation via Cocoapods
 ----------------
 
 If you're new to Cocoapods [watch this](http://nsscreencast.com/episodes/5-cocoapods). To add ShareKit to your app, add:
-`platform :ios, '6.0'`
-`pod 'ShareKit', '~> 2.5'`
+
+`pod 'ShareKit'`
 
 to your Podfile, and jump to [Step 4](#step-4-configuration). If you only want to add specific libraries, like Facebook you can use `pod "ShareKit/Facebook"` and repeat that for each library.
 
